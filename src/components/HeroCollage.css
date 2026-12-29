@@ -1,0 +1,376 @@
+/* Light-theme layered hero collage inspired by tunnelquiz.com */
+
+.tqc {
+  position: relative;
+  width: 100%;
+  padding: 2.75rem 0 2.75rem;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------- Browser Window Cards ---------------- */
+
+.tqc-win {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 126, 101, 0.14);
+  box-shadow:
+    0 24px 60px rgba(8, 52, 42, 0.09),
+    0 4px 14px rgba(8, 52, 42, 0.04);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition:
+    transform 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    box-shadow 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    border-color 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.tqc-win:active {
+  transform: scale(0.99);
+}
+
+.tqc-main-wrap {
+  position: relative;
+  z-index: 2;
+  width: 64%;
+  max-width: 760px;
+  margin-left: 14%;
+  margin-right: 22%;
+  will-change: transform;
+  transform-origin: center top;
+}
+
+.tqc-main {
+  width: 100%;
+}
+
+.tqc-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.9rem;
+  background: #f6fbf9;
+  border-bottom: 1px solid rgba(0, 126, 101, 0.1);
+}
+
+.tqc-chrome.is-compact {
+  padding: 0.45rem 0.68rem;
+}
+
+.tqc-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.tqc-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: block;
+}
+
+.tqc-chrome.is-compact .tqc-dots i {
+  width: 7.5px;
+  height: 7.5px;
+}
+
+.tqc-dots .is-r { background: #ff5f57; }
+.tqc-dots .is-y { background: #febc2e; }
+.tqc-dots .is-g { background: #28c840; }
+
+.tqc-url {
+  flex: 1;
+  text-align: center;
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: #56655f;
+  margin-right: 36px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tqc-chrome.is-compact .tqc-url {
+  font-size: 0.64rem;
+  margin-right: 26px;
+}
+
+.tqc-media {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.tqc-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Full unclipped Global Analytics dashboard (16:10 edge-to-edge) */
+.tqc-media-analytics {
+  padding: 0;
+  background: #ffffff;
+}
+
+.tqc-media-analytics img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------------- Floating Scroll-Bloom Wrappers ---------------- */
+
+.tqc-float {
+  position: absolute;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.tqc-analytics {
+  top: -18px;
+  left: -34px;
+  z-index: 3;
+  width: clamp(270px, 26vw, 336px);
+}
+
+.tqc-insight {
+  bottom: 4px;
+  left: -20px;
+  z-index: 4;
+  width: clamp(204px, 19vw, 238px);
+}
+
+/* ---------------- Light PostHog + Claude Micro-Card ---------------- */
+
+.tqc-insight-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 126, 101, 0.16);
+  box-shadow:
+    0 18px 40px rgba(8, 52, 42, 0.1),
+    0 3px 10px rgba(8, 52, 42, 0.04);
+  padding: 0.88rem 0.95rem 0.92rem;
+  transition:
+    transform 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    box-shadow 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.tqc-insight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid #e5eeea;
+}
+
+.tqc-insight-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #006a55;
+}
+
+.tqc-insight-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+}
+
+.tqc-insight-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.56rem;
+}
+
+.tqc-insight-list li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 0.52rem;
+  align-items: start;
+}
+
+.tqc-bullet {
+  margin-top: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+}
+
+.tqc-bullet.is-amber {
+  background: #e8a23a;
+  box-shadow: 0 0 0 3px rgba(232, 162, 58, 0.18);
+}
+
+.tqc-bullet.is-teal {
+  background: #0e9c7c;
+  box-shadow: 0 0 0 3px rgba(14, 156, 124, 0.16);
+}
+
+.tqc-bullet.is-done {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  background: #007e65;
+  color: #ffffff;
+}
+
+.tqc-insight-list strong {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0a0a0a;
+}
+
+.tqc-insight-list small {
+  display: block;
+  font-size: 0.67rem;
+  line-height: 1.35;
+  color: #56655f;
+}
+
+/* ---------------- Right Candidate Mobile Phones ---------------- */
+
+.tqc-phone-face {
+  top: -8px;
+  right: 9.5%;
+  z-index: 3;
+  width: clamp(138px, 13.2vw, 164px);
+}
+
+.tqc-phone-video {
+  bottom: -6px;
+  right: -20px;
+  z-index: 4;
+  width: clamp(150px, 14.2vw, 178px);
+}
+
+.tqc-phone-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 7px 4px;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 126, 101, 0.14);
+  box-shadow:
+    0 22px 48px rgba(8, 52, 42, 0.13),
+    0 4px 12px rgba(8, 52, 42, 0.05);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition:
+    transform 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    box-shadow 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    border-color 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.tqc-phone-btn:active {
+  transform: scale(0.975);
+}
+
+.tqc-phone-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------------- Capability-Gated Hover Lift ---------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .tqc-win:hover,
+  .tqc-insight-card:hover,
+  .tqc-phone-btn:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 126, 101, 0.24);
+    box-shadow:
+      0 28px 64px rgba(8, 52, 42, 0.13),
+      0 6px 16px rgba(8, 52, 42, 0.06);
+  }
+}
+
+/* ---------------- Reduced Motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tqc-main-wrap,
+  .tqc-float {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .tqc-win,
+  .tqc-insight-card,
+  .tqc-phone-btn {
+    transition: none;
+  }
+}
+
+/* ---------------- Responsive (Tablet & Phone) ---------------- */
+
+@media (max-width: 1020px) {
+  .tqc {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    min-height: 0;
+    padding: 0.75rem 0 0;
+    align-items: start;
+  }
+
+  .tqc-main-wrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    transform: none !important;
+  }
+
+  .tqc-float {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .tqc-phone-btn {
+    max-width: 240px;
+    margin-inline: auto;
+  }
+
+  .tqc-analytics,
+  .tqc-insight {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .tqc {
+    display: block;
+    padding: 0.25rem 0 0;
+  }
+
+  .tqc-float {
+    display: none;
+  }
+}

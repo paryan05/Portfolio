@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>AI Interview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>@font-face{src:url("assets/mcq/hugeicons-stroke-rounded.woff2") format("woff2");font-family:"hugeicons-stroke-rounded";}
+.hgi-stroke{font-family:"hugeicons-stroke-rounded"!important;font-style:normal;-webkit-font-smoothing:antialiased;display:inline-block;line-height:1;font-variant-ligatures:discretionary-ligatures;}
+.hgi-bubble-chat::before{content:"\f17e2"}.hgi-settings-01::before{content:"\f257f"}.hgi-security-check::before{content:"\f255c"}.hgi-ai-magic::before{content:"\f154a"}.hgi-cancel-01::before{content:"\f18bc"}.hgi-sent::before{content:"\f256f"}.hgi-tick-02::before{content:"\f282c"}.hgi-checkmark-circle-02::before{content:"\f1971"}.hgi-clock-01::before{content:"\f19e3"}.hgi-arrow-left-01::before{content:"\f1612"}.hgi-idea-01::before{content:"\f1e81"}.hgi-arrow-right-01::before{content:"\f1623"}.hgi-note-01::before{content:"\f2221"}.hgi-arrow-down-02::before{content:"\f15fd"}.hgi-wifi-disconnected-01::before{content:"\f29f2"}.hgi-arrow-up-02::before{content:"\f1633"}.hgi-information-circle::before{content:"\f1eb4"}.hgi-alert-02::before{content:"\f1583"}.hgi-sparkles::before{content:"\f266b"}.hgi-copy-01::before{content:"\f1a75"}</style>
+<style>
+html,body{margin:0;padding:0;background:#F7F7F7;}
+*{box-sizing:border-box;}
+a{color:#007E65;}a:hover{color:#005C4A;}
+textarea::placeholder{color:var(--tq-t,#60716B);}
+textarea:focus{outline:none;}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--tq-p,#16211E);outline-offset:2px;}
+@keyframes tqSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes tqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tqPop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tqCaret{0%,55%{opacity:1}56%,100%{opacity:0}}
+@keyframes tqRec{0%,100%{box-shadow:0 0 0 0 rgba(182,19,58,.32)}50%{box-shadow:0 0 0 4px rgba(182,19,58,0)}}
+@keyframes tqSpark{0%,100%{transform:scale(1) rotate(0);opacity:.75}50%{transform:scale(1.18) rotate(14deg);opacity:1}}
+@keyframes tqCritical{0%,100%{box-shadow:0 0 0 0 rgba(182,19,58,0)}50%{box-shadow:0 0 0 4px rgba(182,19,58,.16)}}
+@keyframes tqGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes tqVeil{0%{opacity:0}14%{opacity:1}84%{opacity:1}100%{opacity:0}}
+@keyframes tqOrb{0%{transform:scale(.35) rotate(0deg);opacity:0}22%{opacity:.9}60%{transform:scale(1.05) rotate(140deg)}100%{transform:scale(1.2) rotate(260deg);opacity:.75}}
+@keyframes tqCore{0%{transform:scale(.4);opacity:0}24%{transform:scale(1.08);opacity:1}36%{transform:scale(1)}100%{transform:scale(1)}}
+@keyframes tqSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes tqAuraA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(26px,10px) scale(1.12)}}
+@keyframes tqAuraB{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-22px,-8px) scale(.94)}}
+@keyframes tqAuraSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes tqTwinkle{0%,100%{transform:scale(0) rotate(0deg);opacity:0}45%{transform:scale(1) rotate(90deg);opacity:1}}
+@keyframes tqTextIn{0%,20%{opacity:0;transform:translateY(8px)}38%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes tqSheen{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes tqShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes tqHalo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+</style>
+<style>[data-tip]:hover>[role="tooltip"],[data-tip]:focus-visible>[role="tooltip"]{opacity:1!important;}</style>
+</helmet>
+<div style="zoom: var(--tq-zoom,1); position: var(--tq-chat-pos, relative); inset: 0; height: var(--tq-chat-h, calc(100vh / var(--tq-zoom,1))); min-height: var(--tq-chat-min, 640px); display: flex; flex-direction: column; overflow: hidden; background: #F7F7F7; color: var(--tq-p,#16211E); font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased;">
+
+  <header data-screen-label="Top bar" style="flex-shrink: 0; height: 56px; padding: 0 clamp(16px, 3vw, 24px); display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 16px; background: #FFFFFF; border-bottom: 1px solid #E3E6E5;">
+    <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+      <img src="assets/mcq/logo.png?v=2" alt="TunnelQuiz" style="height: 24px; width: auto; display: block; flex-shrink: 0;">
+      <div style="width: 1px; height: 28px; background: var(--tq-b,#E3E6E5); flex-shrink: 0;"></div>
+      <div style="min-width: 0;">
+        <div style="font-size: 14px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Product Design · AI Interview</div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: center; min-width: 0;">
+      <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; border-radius: 999px; background: #F4F6F5;">
+          <div tabindex="0" aria-describedby="tt-proctor" sc-camel-on-mouse-enter="{{ tips.proctor.on }}" sc-camel-on-mouse-leave="{{ tips.proctor.off }}" sc-camel-on-focus="{{ tips.proctor.on }}" sc-camel-on-blur="{{ tips.proctor.off }}" style="position: relative; display: flex; align-items: center; gap: 6px; padding: 5px 12px; cursor: help; border-radius: 999px;">
+            <span style="width: 16px; height: 16px; border-radius: 50%; background: #FDF2F2; display: flex; align-items: center; justify-content: center; animation: tqRec 2s ease-in-out infinite; animation-play-state: var(--tq-play,running);"><i class="hgi-stroke hgi-security-check" aria-hidden="true" style="font-size: 11px; color: #B6133A;"></i></span>
+            <span style="font-size: 12.5px; font-weight: 600; color: #B6133A; white-space: nowrap;">Proctoring</span>
+            <sc-if value="{{ tips.proctor.show }}" hint-placeholder-val="{{ false }}">
+              <span role="tooltip" id="tt-proctor" style="position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.4; padding: 7px 10px; border-radius: 6px; width: 220px; z-index: 30; animation: tqPop .15s ease-out;">Your camera and screen are recorded for the full test, for exam integrity.</span>
+            </sc-if>
+          </div>
+          <div style="width: 1px; height: 14px; background: #DDE2E0;"></div>
+          <div tabindex="0" aria-describedby="tt-ai" sc-camel-on-mouse-enter="{{ tips.ai.on }}" sc-camel-on-mouse-leave="{{ tips.ai.off }}" sc-camel-on-focus="{{ tips.ai.on }}" sc-camel-on-blur="{{ tips.ai.off }}" style="position: relative; display: flex; align-items: center; gap: 6px; padding: 5px 12px; cursor: help; border-radius: 999px;">
+            <span style="width: 16px; height: 16px; border-radius: 50%; background: #EFFDF6; display: flex; align-items: center; justify-content: center;"><i class="hgi-stroke hgi-ai-magic" aria-hidden="true" style="font-size: 11px; color: var(--tq-accent,#007E65); display: inline-block; animation: tqSpark 1.3s ease-in-out infinite; animation-play-state: var(--tq-play,running);"></i></span>
+            <span style="font-size: 12.5px; font-weight: 600; color: var(--tq-accent,#007E65); white-space: nowrap;">AI Surveillance</span>
+            <sc-if value="{{ tips.ai.show }}" hint-placeholder-val="{{ false }}">
+              <span role="tooltip" id="tt-ai" style="position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.4; padding: 7px 10px; border-radius: 6px; width: 220px; z-index: 30; animation: tqPop .15s ease-out;">AI flags unusual activity, like tab-switching or extra faces in view.</span>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+      
+      <div style="position: relative; display: none;">
+        <button ref="{{ a11yBtn }}" aria-label="Settings" aria-expanded="{{ a11yOpen }}" sc-camel-on-click="{{ toggleA11y }}" sc-camel-on-mouse-enter="{{ tips.a11y.on }}" sc-camel-on-mouse-leave="{{ tips.a11y.off }}" style="width: 36px; height: 36px; border-radius: 10px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;" style-hover="background: #F1F3F2;">
+          <i class="hgi-stroke hgi-settings-01" aria-hidden="true" style="font-size: 20px; color: var(--tq-s,#4A5852);"></i>
+        </button>
+        <sc-if value="{{ tips.a11y.showIdle }}" hint-placeholder-val="{{ false }}">
+          <span role="tooltip" style="position: absolute; top: calc(100% + 10px); right: 0; background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.4; padding: 7px 10px; border-radius: 6px; width: max-content; max-width: 200px; z-index: 30;">Text size, contrast and motion</span>
+        </sc-if>
+        <sc-if value="{{ a11yOpen }}" hint-placeholder-val="{{ false }}">
+          <div sc-camel-on-click="{{ closePopover }}" style="position: fixed; inset: 0; z-index: 40;"></div>
+          <div ref="{{ a11yPanel }}" sc-camel-on-key-down="{{ onPanelKey }}" tabindex="-1" role="dialog" aria-modal="true" aria-label="Accessibility settings" style="position: absolute; top: calc(100% + 10px); right: 0; width: 320px; background: #FFFFFF; border: 1px solid #DADADA; border-radius: 12px; box-shadow: 0 14px 36px rgba(20,20,15,.16); z-index: 50; overflow: hidden; outline: none; animation: tqPop .16s ease-out;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #E3E6E5;">
+              <span style="letter-spacing: -0.01em; font-weight: 700; font-size: 14.5px;">Accessibility</span>
+              <button aria-label="Close" sc-camel-on-click="{{ closePopover }}" style="width: 26px; height: 26px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--tq-t,#60716B); border-radius: 6px;" style-hover="background: #F4F5F5;"><i class="hgi-stroke hgi-cancel-01" aria-hidden="true" style="font-size: 18px;"></i></button>
+            </div>
+            <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 18px;">
+              <div>
+                <div style="position: relative; display: flex; align-items: center; gap: 6px; margin-bottom: 10px;">
+                  <div style="font-size: 13px; font-weight: 600;">Text size</div>
+                  <span data-tip="1" tabindex="0" aria-label="Adjust the size of all text on this screen." style="display: inline-flex; color: var(--tq-t,#60716B); cursor: help;" style-hover="color: #16211E;"><i class="hgi-stroke hgi-information-circle" aria-hidden="true" style="font-size: 14px;"></i><span role="tooltip" style="position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; width: auto; background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.45; padding: 7px 10px; border-radius: 8px; white-space: normal; text-wrap: pretty; pointer-events: none; z-index: 60; opacity: 0; transition: opacity .12s ease; box-shadow: 0 4px 12px rgba(22,33,30,.18);" style-before="content: ''; position: absolute; top: 100%; left: 70px; border: 5px solid transparent; border-top-color: #16211E;">Adjust the size of all text on this screen.</span></span>
+                </div>
+                <div style="display: flex; border: 1px solid #DADADA; border-radius: 10px; overflow: hidden;">
+                  <sc-for list="{{ fontSteps }}" as="f" hint-placeholder-count="4">
+                    <button sc-camel-on-click="{{ f.onClick }}" aria-pressed="{{ f.active }}" aria-label="{{ f.aria }}" style="flex: 1; padding: 9px 0; border: none; border-right: {{ f.divider }}; background: {{ f.bg }}; color: {{ f.color }}; font-weight: 700; font-size: {{ f.size }}; cursor: pointer; font-family: inherit;">A</button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="height: 1px; background: var(--tq-b,#E3E6E5);"></div>
+              <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <div style="font-size: 13px; font-weight: 600;">High contrast</div>
+                  <span data-tip="1" tabindex="0" aria-label="Stronger text and border contrast for easier reading." style="display: inline-flex; color: var(--tq-t,#60716B); cursor: help;" style-hover="color: #16211E;"><i class="hgi-stroke hgi-information-circle" aria-hidden="true" style="font-size: 14px;"></i><span role="tooltip" style="position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; width: auto; background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.45; padding: 7px 10px; border-radius: 8px; white-space: normal; text-wrap: pretty; pointer-events: none; z-index: 60; opacity: 0; transition: opacity .12s ease; box-shadow: 0 4px 12px rgba(22,33,30,.18);" style-before="content: ''; position: absolute; top: 100%; left: 98px; border: 5px solid transparent; border-top-color: #16211E;">Stronger text and border contrast for easier reading.</span></span>
+                </div>
+                <button role="switch" aria-checked="{{ highContrast }}" aria-label="High contrast" sc-camel-on-click="{{ toggleContrast }}" style="flex-shrink: 0; width: 38px; height: 22px; border-radius: 999px; border: none; padding: 2px; cursor: pointer; background: {{ contrastTrack }}; transition: background .15s ease;"><span style="display: block; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25); transform: {{ contrastKnob }}; transition: transform .15s ease;"></span></button>
+              </div>
+              <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <div style="font-size: 13px; font-weight: 600;">Reduce motion</div>
+                  <span data-tip="1" tabindex="0" aria-label="Turn off animations and moving elements." style="display: inline-flex; color: var(--tq-t,#60716B); cursor: help;" style-hover="color: #16211E;"><i class="hgi-stroke hgi-information-circle" aria-hidden="true" style="font-size: 14px;"></i><span role="tooltip" style="position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; width: auto; background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.45; padding: 7px 10px; border-radius: 8px; white-space: normal; text-wrap: pretty; pointer-events: none; z-index: 60; opacity: 0; transition: opacity .12s ease; box-shadow: 0 4px 12px rgba(22,33,30,.18);" style-before="content: ''; position: absolute; top: 100%; left: 106px; border: 5px solid transparent; border-top-color: #16211E;">Turn off animations and moving elements.</span></span>
+                </div>
+                <button role="switch" aria-checked="{{ reduceMotion }}" aria-label="Reduce motion" sc-camel-on-click="{{ toggleMotion }}" style="flex-shrink: 0; width: 38px; height: 22px; border-radius: 999px; border: none; padding: 2px; cursor: pointer; background: {{ motionTrack }}; transition: background .15s ease;"><span style="display: block; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25); transform: {{ motionKnob }}; transition: transform .15s ease;"></span></button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+        <span style="position: relative; display: inline-flex;">
+        <button sc-camel-on-click="{{ openConfirm }}" disabled="{{ submitDisabled }}" style="height: 36px; padding: 0 16px; border-radius: 10px; border: none; background: var(--tq-accent,#007E65); display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; font-weight: 600; color: #FFFFFF; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,126,101,.18); opacity: {{ submitOpacity }}; transition: opacity .2s ease;" style-hover="filter: brightness(.94);">
+          <i class="hgi-stroke hgi-sent" aria-hidden="true" style="font-size: 17px;"></i>{{ submitLabel }}
+        </button>
+        
+        </span>
+      </sc-if>
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+        <span style="height: 36px; padding: 0 14px; border-radius: 10px; background: #EFFDF6; color: var(--tq-accent,#007E65); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px;"><i class="hgi-stroke hgi-tick-02" aria-hidden="true" style="font-size: 18px;"></i>Submitted</span>
+      </sc-if>
+    </div>
+  </header>
+
+  <sc-if value="{{ showDoneScreen }}" hint-placeholder-val="{{ false }}">
+    <main data-screen-label="Submitted" style="flex: 1; min-height: 0; overflow-y: auto; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 32px 16px;">
+      <div style="width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; text-align: center; animation: tqIn var(--tq-in,.28s) ease-out;">
+          <div style="position: relative; width: 56px; height: 56px; margin-bottom: 24px;">
+            <sc-if value="{{ doneBySubmit }}" hint-placeholder-val="{{ true }}">
+              <div style="position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(circle, rgba(94,217,188,.30) 0%, rgba(94,217,188,0) 70%); animation: tqGlow 3.5s ease-in-out infinite; animation-play-state: var(--tq-play,running);"></div>
+              <div style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #007E65, #5ED9BC, #F2C572, #7FD3E6, #007E65); animation: tqSpin 10s linear infinite; animation-play-state: var(--tq-play,running);"></div>
+              <div style="position: absolute; inset: 2.5px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: var(--tq-accent,#007E65);"><i class="hgi-stroke hgi-checkmark-circle-02" aria-hidden="true" style="font-size: 26px;"></i></div>
+            </sc-if>
+            <sc-if value="{{ doneByTime }}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; inset: 0; border-radius: 50%; background: #FFF8EB; border: 1px solid #F2DDB3; display: flex; align-items: center; justify-content: center; color: #B7791F;"><i class="hgi-stroke hgi-clock-01" aria-hidden="true" style="font-size: 26px;"></i></div>
+            </sc-if>
+          </div>
+        <h1 id="tq-done-title" tabindex="-1" ref="{{ doneHeading }}" style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; outline: none; text-wrap: pretty;">{{ doneTitle }}</h1>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 24px; color: var(--tq-s,#4A5852); text-wrap: pretty;">{{ doneBody }}</p>
+        <p style="margin: 24px 0 0; font-size: 13.5px; font-weight: 600; color: var(--tq-p,#16211E);">You can close this window now.</p>
+        <div style="margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--tq-t,#60716B); font-variant-numeric: tabular-nums;"><span>Reference ID {{ refId }}</span><button sc-camel-on-click="{{ copyRef }}" aria-label="Copy reference ID" style="height: 26px; padding: 0 8px; border: none; border-radius: 6px; background: transparent; display: flex; align-items: center; gap: 4px; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--tq-accent,#007E65); cursor: pointer;" style-hover="background: #EFFDF6;"><i class="hgi-stroke {{ copyIcon }}" aria-hidden="true" style="font-size: 14px;"></i><span aria-live="polite">{{ copyLabel }}</span></button></div>
+        <button sc-camel-on-click="{{ restart }}" style="margin-top: 28px; padding: 6px 10px; border: none; background: none; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--tq-t,#60716B); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;">Restart demo</button>
+      </div>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+    <main style="position: relative; flex: 1; min-height: 0; display: flex; background: #FFFFFF;">
+      <sc-if value="{{ drawerScrim }}" hint-placeholder-val="{{ false }}">
+        <div sc-camel-on-click="{{ closeDrawer }}" style="position: absolute; inset: 0; z-index: 55; background: rgba(22,33,30,.28); animation: tqIn .2s ease-out;"></div>
+      </sc-if>
+      <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
+        <aside data-screen-label="Reference panel" aria-label="Candidate and reference material" style="position: {{ asidePos }}; top: 0; bottom: 0; left: 0; z-index: {{ asideZ }}; flex: {{ asideFlex }}; width: {{ asideW }}; min-width: 280px; background: #FFFFFF; border-right: 1px solid #E3E6E5; border-bottom: 1px solid #E3E6E5; box-shadow: {{ asideShadow }}; display: flex; flex-direction: column;">
+          <div style="position: absolute; top: 26px; right: -13px; z-index: 20; display: none;">
+            <button ref="{{ asideBtn }}" aria-label="{{ expandLabel }}" sc-camel-on-click="{{ toggleExpand }}" sc-camel-on-mouse-enter="{{ tips.expand.on }}" sc-camel-on-mouse-leave="{{ tips.expand.off }}" sc-camel-on-focus="{{ tips.expand.on }}" sc-camel-on-blur="{{ tips.expand.off }}" style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--tq-b,#E3E6E5); background: #FFFFFF; box-shadow: 0 1px 3px rgba(20,33,30,.08); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--tq-s,#4A5852); transition: box-shadow .15s ease, color .15s ease;" style-hover="color: #16211E; box-shadow: 0 2px 8px rgba(20,33,30,.14);">
+              <i class="hgi-stroke hgi-arrow-left-01" aria-hidden="true" style="font-size: 15px;"></i>
+            </button>
+            <sc-if value="{{ tips.expand.show }}" hint-placeholder-val="{{ false }}">
+              <span role="tooltip" style="position: absolute; top: 50%; left: calc(100% + 8px); transform: translateY(-50%); background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.4; padding: 6px 10px; border-radius: 6px; white-space: nowrap;">{{ expandTipText }}</span>
+            </sc-if>
+          </div>
+          <div style="position: relative; flex-shrink: 0; padding: 20px 24px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #E3E6E5; background: #FBFDFC; z-index: 2;">
+            <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden;">
+              <div style="position: absolute; left: -40px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(94,217,188,.34) 0%, rgba(94,217,188,0) 68%); filter: blur(18px); animation: tqAuraA 9s ease-in-out infinite; animation-play-state: var(--tq-play,running);"></div>
+              <div style="position: absolute; left: 110px; top: -50px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(242,197,114,.20) 0%, rgba(242,197,114,0) 66%); filter: blur(20px); animation: tqAuraB 11s ease-in-out infinite; animation-play-state: var(--tq-play,running);"></div>
+              <div style="position: absolute; right: -60px; bottom: -90px; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle, rgba(127,211,230,.24) 0%, rgba(127,211,230,0) 66%); filter: blur(20px); animation: tqAuraA 13s ease-in-out infinite reverse; animation-play-state: var(--tq-play,running);"></div>
+              <div style="position: absolute; left: 24px; top: 50%; width: 92px; height: 92px; margin-top: -46px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(94,217,188,.0), rgba(94,217,188,.35), rgba(127,211,230,.25), rgba(242,197,114,.22), rgba(94,217,188,0)); filter: blur(14px); transform-origin: 50% 50%; animation: tqAuraSpin 12s linear infinite; animation-play-state: var(--tq-play,running);"></div>
+            </div>
+            <div aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 110px; height: 100%; pointer-events: none;">
+              <span style="position: absolute; right: 22px; top: 14px; width: 16px; height: 16px; background: #5ED9BC; clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: tqTwinkle 3.6s ease-in-out 0s infinite; animation-play-state: var(--tq-play,running);"></span>
+              <span style="position: absolute; right: 52px; top: 30px; width: 9px; height: 9px; background: #F2C572; clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: tqTwinkle 3.6s ease-in-out 1.1s infinite; animation-play-state: var(--tq-play,running);"></span>
+              <span style="position: absolute; right: 36px; top: 54px; width: 7px; height: 7px; background: #7FD3E6; clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: tqTwinkle 3.6s ease-in-out 2.2s infinite; animation-play-state: var(--tq-play,running);"></span>
+              <span style="position: absolute; right: 70px; top: 12px; width: 6px; height: 6px; background: #5ED9BC; clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: tqTwinkle 3.6s ease-in-out 3s infinite; animation-play-state: var(--tq-play,running);"></span>
+              <span style="position: absolute; right: 14px; top: 48px; width: 5px; height: 5px; background: #F2C572; clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: tqTwinkle 3.6s ease-in-out 1.7s infinite; animation-play-state: var(--tq-play,running);"></span>
+              <span style="position: absolute; right: 62px; top: 62px; width: 8px; height: 8px; background: #5ED9BC; clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); opacity: 0; animation: tqTwinkle 3.6s ease-in-out 2.6s infinite; animation-play-state: var(--tq-play,running);"></span>
+            </div>
+            <div style="position: relative; flex: 1; min-width: 0;">
+              <div title="Ayush Shrivastav" style="font-size: 16px; line-height: 22px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ayush Shrivastav</div>
+              <div tabindex="0" aria-describedby="tt-monitor" sc-camel-on-mouse-enter="{{ tips.monitor.on }}" sc-camel-on-mouse-leave="{{ tips.monitor.off }}" sc-camel-on-focus="{{ tips.monitor.on }}" sc-camel-on-blur="{{ tips.monitor.off }}" style="position: relative; width: fit-content; margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; line-height: 16px; color: var(--tq-s,#4A5852); cursor: help; border-radius: 4px;">
+                <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E5484D; animation: tqRec 2s ease-in-out infinite; animation-play-state: var(--tq-play,running);"></span>REC</span>
+                <span style="width: 1px; height: 12px; background: #CFD8D5;"></span>
+                <span>Monitored</span>
+                <sc-if value="{{ tips.monitor.show }}" hint-placeholder-val="{{ false }}">
+                  <span role="tooltip" id="tt-monitor" style="position: absolute; top: calc(100% + 8px); left: 0; background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.45; padding: 8px 10px; border-radius: 8px; width: 230px; z-index: 30; animation: tqPop .15s ease-out;">Your camera and screen are recorded for this session. AI flags unusual activity, such as switching tabs or another person in view.</span>
+                </sc-if>
+              </div>
+            </div>
+            <div tabindex="0" role="timer" aria-label="{{ timerAria }}" style="position: relative; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 4px 0 14px; border-radius: 999px; background: {{ tone.bg }}; border: 1px solid {{ tone.border }}; transition: background .4s ease, border-color .4s ease; animation: {{ tone.anim }}; flex-shrink: 0;">
+  <div style="display: flex; flex-direction: column; align-items: flex-end;">
+    <span style="font-weight: 700; font-size: 17px; line-height: 18px; letter-spacing: -0.01em; color: {{ tone.digits }}; font-variant-numeric: tabular-nums;">{{ timeLabel }}</span>
+    <span style="font-size: 9px; line-height: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: {{ tone.color }};">{{ tone.label }}</span>
+  </div>
+  <svg width="32" height="32" sc-camel-view-box="0 0 100 100" aria-hidden="true" style="flex-shrink: 0;">
+    <circle cx="50" cy="50" r="49" fill="#FFFFFF"></circle>
+    <sc-for list="{{ ticks }}" as="k" hint-placeholder-count="0">
+      <line x1="{{ k.x1 }}" y1="{{ k.y1 }}" x2="{{ k.x2 }}" y2="{{ k.y2 }}" stroke="{{ k.stroke }}" stroke-opacity="{{ k.op }}" stroke-width="6" stroke-linecap="round"></line>
+    </sc-for>
+    <line x1="50" y1="50" x2="50" y2="24" stroke="#16211E" stroke-width="6" stroke-linecap="round" style="transform-box: view-box; transform-origin: 50px 50px; transform: {{ handTransform }}; transition: transform .6s linear;"></line>
+    <circle cx="50" cy="50" r="7" fill="{{ tone.color }}"></circle>
+  </svg>
+  
+</div>
+            
+          </div>
+<sc-if value="{{ isSample }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 24px 24px; display: flex; flex-direction: column; gap: 24px;">
+            <section aria-labelledby="cg-trial" style="margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #FFF8EB; border: 1px solid #F2DDB3; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px;"><i class="hgi-stroke hgi-information-circle" aria-hidden="true" style="font-size: 17px; color: #8A5300;"></i><h3 id="cg-trial" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #6B4100;">You're in trial mode</h3></div>
+              <p style="margin: 0; font-size: 13px; line-height: 20px; color: #6B4100; text-wrap: pretty;">This is a sample test, not your real assessment. Nothing is scored or shared with the hiring team.</p>
+            </section>
+            <section aria-labelledby="cg-about" style="padding-top: 20px; border-top: 1px solid var(--tq-b,#E3E6E5); display: flex; flex-direction: column; gap: 12px;">
+              <h3 id="cg-about" style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tq-t,#60716B);">About this sample test</h3>
+              <dl style="margin: 0; border: 1px solid #DADADA; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16,24,40,.04); padding: 4px 14px;">
+                <sc-for list="{{ chatGuide.facts }}" as="fa" hint-placeholder-count="3">
+                  <div style="display: flex; gap: 12px; padding: 10px 0; border-top: {{ fa.bt }};">
+                    <i class="hgi-stroke {{ fa.icon }}" aria-hidden="true" style="font-size: 18px; color: var(--tq-accent,#007E65); flex-shrink: 0; margin-top: 1px;"></i>
+                    <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                      <dt style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--tq-p,#16211E);">{{ fa.t }}</dt>
+                      <dd style="margin: 0; font-size: 12.5px; line-height: 18px; color: var(--tq-s,#4A5852); text-wrap: pretty;">{{ fa.d }}</dd>
+                    </div>
+                  </div>
+                </sc-for>
+              </dl>
+            </section>
+            <section aria-labelledby="cg-how" style="display: flex; flex-direction: column; gap: 12px;">
+              <h3 id="cg-how" style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tq-t,#60716B);">How each question works</h3>
+              <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+                <sc-for list="{{ chatGuide.steps }}" as="sp" hint-placeholder-count="3">
+                  <li style="position: relative; display: flex; gap: 12px; padding-bottom: {{ sp.pb }};">
+                    <span aria-hidden="true" style="position: absolute; left: 11px; top: 26px; bottom: 2px; width: 2px; border-radius: 2px; background: {{ sp.line }};"></span>
+                    <span aria-hidden="true" style="position: relative; width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%; background: #FFFFFF; border: 1.5px solid #CFD8D5; color: var(--tq-s,#4A5852); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">{{ sp.n }}</span>
+                    <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 2px;">
+                      <span style="font-size: 13px; line-height: 20px; font-weight: 600; color: var(--tq-p,#16211E);">{{ sp.t }}</span>
+                      <span style="font-size: 12.5px; line-height: 18px; color: var(--tq-s,#4A5852); text-wrap: pretty;">{{ sp.d }}</span>
+                    </div>
+                  </li>
+                </sc-for>
+              </ol>
+            </section>
+            <section aria-labelledby="cg-tips" style="display: flex; flex-direction: column; gap: 12px;">
+              <h3 id="cg-tips" style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tq-t,#60716B);">Good to know</h3>
+              <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
+                <sc-for list="{{ chatGuide.tips }}" as="tp" hint-placeholder-count="2">
+                  <li style="display: flex; gap: 10px; font-size: 12.5px; line-height: 18px; color: var(--tq-s,#4A5852); text-wrap: pretty;"><i class="hgi-stroke {{ tp.icon }}" aria-hidden="true" style="font-size: 16px; color: var(--tq-t,#60716B); flex-shrink: 0; margin-top: 1px;"></i><span>{{ tp.t }}</span></li>
+                </sc-for>
+              </ul>
+            </section>
+          </div>
+          </sc-if>
+          <sc-if value="{{ notSample }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px;">
+            
+
+            <div style="flex: 1; min-height: 0; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 14px; flex-shrink: 0;">
+                <div style="display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--tq-t,#60716B); margin-bottom: 4px;">Reference material</div>
+                <div style="font-family: 'Manrope', sans-serif; letter-spacing: -0.01em; font-weight: 700; font-size: 15px;">How each state should behave</div>
+              </div>
+              <ol style="margin: 0; padding: 0 4px 0 20px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 11px;">
+                <sc-for list="{{ spec }}" as="s" hint-placeholder-count="7">
+                  <li style="font-size: 13px; line-height: 1.6; color: var(--tq-s,#4A5852); text-wrap: pretty;"><strong style="color: var(--tq-p,#16211E);">{{ s.label }}:</strong> {{ s.body }}</li>
+                </sc-for>
+              </ol>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; padding: 12px 24px 24px;">
+            <div style="background: #FFFDF7; border: 1px solid #F2E3C2; border-radius: 12px; padding: 14px 16px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;"><span style="width: 24px; height: 24px; border-radius: 7px; background: #FFF1D6; color: #8A5A12; flex-shrink: 0; display: flex; align-items: center; justify-content: center;"><i class="hgi-stroke hgi-idea-01" aria-hidden="true" style="font-size: 14px;"></i></span><span style="font-size: 13px; font-weight: 700; color: var(--tq-p,#16211E);">Tips for a strong answer</span></div>
+              <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px;">
+                <li style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 19px; color: var(--tq-s,#4A5852); text-wrap: pretty;"><i class="hgi-stroke hgi-tick-02" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; font-size: 14px; color: var(--tq-accent,#007E65);"></i><span>Address each state listed in the brief above</span></li>
+                <li style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 19px; color: var(--tq-s,#4A5852); text-wrap: pretty;"><i class="hgi-stroke hgi-tick-02" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; font-size: 14px; color: var(--tq-accent,#007E65);"></i><span>Explain the reasoning behind each design decision</span></li>
+                <li style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 19px; color: var(--tq-s,#4A5852); text-wrap: pretty;"><i class="hgi-stroke hgi-tick-02" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; font-size: 14px; color: var(--tq-accent,#007E65);"></i><span>Support your points with an example from your own work</span></li>
+                <li style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 19px; color: var(--tq-s,#4A5852); text-wrap: pretty;"><i class="hgi-stroke hgi-tick-02" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; font-size: 14px; color: var(--tq-accent,#007E65);"></i><span>Stay structured and specific. Depth matters more than length</span></li>
+              </ul>
+            </div>
+          </div>
+          </sc-if>
+        </aside>
+      </sc-if>
+
+      <sc-if value="{{ panelCollapsed }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Reference rail" style="background: #F7F7F7; flex-shrink: 0; width: 56px; border-right: 1px solid #E3E6E5; border-bottom: 1px solid #E3E6E5; display: flex; flex-direction: column; align-items: center; padding-top: 24px; gap: 14px;">
+          <div style="position: relative;">
+            <button aria-label="{{ expandLabel }}" sc-camel-on-click="{{ toggleExpand }}" sc-camel-on-mouse-enter="{{ tips.expand.on }}" sc-camel-on-mouse-leave="{{ tips.expand.off }}" sc-camel-on-focus="{{ tips.expand.on }}" sc-camel-on-blur="{{ tips.expand.off }}" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--tq-b,#E3E6E5); background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--tq-s,#4A5852);" style-hover="background: #F4F5F5; color: #16211E;">
+              <i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true" style="font-size: 16px;"></i>
+            </button>
+            <sc-if value="{{ tips.expand.show }}" hint-placeholder-val="{{ false }}">
+              <span role="tooltip" style="position: absolute; top: 50%; left: calc(100% + 8px); transform: translateY(-50%); background: #16211E; color: #FFFFFF; font-size: 12px; font-weight: 500; line-height: 1.4; padding: 6px 10px; border-radius: 6px; white-space: nowrap; z-index: 30;">Show reference</span>
+            </sc-if>
+          </div>
+          <sc-if value="{{ showRailTimer }}" hint-placeholder-val="{{ false }}">
+            <div role="timer" aria-label="{{ timerAria }}" style="width: 44px; padding: 8px 0 7px; border-radius: 12px; background: {{ tone.bg }}; border: 1px solid {{ tone.border }}; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <svg width="28" height="28" sc-camel-view-box="0 0 100 100" style="flex-shrink: 0;">
+                <circle cx="50" cy="50" r="49" fill="#FFFFFF"></circle>
+                <sc-for list="{{ ticks }}" as="t" hint-placeholder-count="0">
+                  <line x1="{{ t.x1 }}" y1="{{ t.y1 }}" x2="{{ t.x2 }}" y2="{{ t.y2 }}" stroke="{{ t.stroke }}" stroke-opacity="{{ t.op }}" stroke-width="6" stroke-linecap="round"></line>
+                </sc-for>
+                <line x1="50" y1="50" x2="50" y2="24" stroke="#16211E" stroke-width="6" stroke-linecap="round" style="transform-box: view-box; transform-origin: 50px 50px; transform: {{ handTransform }}; transition: transform .6s linear;"></line>
+                <circle cx="50" cy="50" r="7" fill="{{ tone.color }}"></circle>
+              </svg>
+              <span style="font-size: 11.5px; font-weight: 700; line-height: 1; color: {{ tone.digits }}; font-variant-numeric: tabular-nums; letter-spacing: -0.01em;">{{ timeLabel }}</span>
+            </div>
+            <div style="width: 24px; height: 1px; background: var(--tq-b,#E3E6E5);"></div>
+          </sc-if>
+          <button type="button" tabindex="-1" sc-camel-on-click="{{ toggleExpand }}" style="border: none; background: none; padding: 8px 4px; border-radius: 6px; cursor: pointer; writing-mode: vertical-rl; transform: rotate(180deg); font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--tq-t,#60716B);" style-hover="color: #16211E; background: #EDEFEE;">Reference material</button>
+        </div>
+      </sc-if>
+
+      <section data-screen-label="Chat" style="flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #F7F7F7; overflow: hidden;">
+        <div style="flex-shrink: 0; height: 76px; padding: 0 clamp(16px, 3vw, 28px); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+            {{ headerAvatar }}
+            <div style="min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-family: 'Manrope', sans-serif; letter-spacing: -0.01em; font-weight: 700; font-size: 15px; white-space: nowrap;">TunnelQuiz Interviewer</span>
+                <span style="font-size: 11px; font-weight: 700; background: #EFFDF6; color: var(--tq-accent,#007E65); padding: 3px 8px; border-radius: 999px;">AI</span>
+              </div>
+              <div aria-live="polite" aria-atomic="true" style="font-size: 13px; color: var(--tq-s,#4A5852); margin-top: 1px;">{{ statusText }}</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+            <sc-if value="{{ showMiniTimer }}" hint-placeholder-val="{{ false }}">
+              <div role="timer" aria-label="{{ timerAria }}" style="position: relative; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 4px 0 14px; border-radius: 999px; background: {{ tone.bg }}; border: 1px solid {{ tone.border }}; transition: background .4s ease, border-color .4s ease; animation: {{ tone.anim }}; flex-shrink: 0;">
+  <div style="display: flex; flex-direction: column; align-items: flex-end;">
+    <span style="font-weight: 700; font-size: 17px; line-height: 18px; letter-spacing: -0.01em; color: {{ tone.digits }}; font-variant-numeric: tabular-nums;">{{ timeLabel }}</span>
+    <span style="font-size: 9px; line-height: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: {{ tone.color }};">{{ tone.label }}</span>
+  </div>
+  <svg width="32" height="32" sc-camel-view-box="0 0 100 100" aria-hidden="true" style="flex-shrink: 0;">
+    <circle cx="50" cy="50" r="49" fill="#FFFFFF"></circle>
+    <sc-for list="{{ ticks }}" as="k" hint-placeholder-count="0">
+      <line x1="{{ k.x1 }}" y1="{{ k.y1 }}" x2="{{ k.x2 }}" y2="{{ k.y2 }}" stroke="{{ k.stroke }}" stroke-opacity="{{ k.op }}" stroke-width="6" stroke-linecap="round"></line>
+    </sc-for>
+    <line x1="50" y1="50" x2="50" y2="24" stroke="#16211E" stroke-width="6" stroke-linecap="round" style="transform-box: view-box; transform-origin: 50px 50px; transform: {{ handTransform }}; transition: transform .6s linear;"></line>
+    <circle cx="50" cy="50" r="7" fill="{{ tone.color }}"></circle>
+  </svg>
+</div>
+            </sc-if>
+            <sc-if value="{{ showRefBtn }}" hint-placeholder-val="{{ false }}">
+              <button sc-camel-on-click="{{ openDrawer }}" aria-label="Open reference material" style="height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--tq-b,#E3E6E5); background: #FFFFFF; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--tq-p,#16211E); cursor: pointer;" style-hover="background: #F4F5F5;"><i class="hgi-stroke hgi-note-01" aria-hidden="true" style="font-size: 16px;"></i>Reference</button>
+            </sc-if>
+          </div>
+        </div>
+
+        <sc-if value="{{ qStripShow }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Question progress" style="flex-shrink: 0; padding: 10px 16px 12px; background: #FFFFFF; border-bottom: 1px solid #EDEFEE; display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;"><span style="font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em;">{{ qStripLabel }}</span><span style="font-size: 12.5px; line-height: 18px; color: var(--tq-t,#60716B); font-variant-numeric: tabular-nums;">{{ qStripSub }}</span></div>
+            <div role="progressbar" aria-label="Interview progress" aria-valuemin="0" aria-valuemax="{{ qCount }}" aria-valuenow="{{ qStripDone }}" style="display: flex; gap: 4px;"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="5"><span style="flex: 1; height: 4px; border-radius: 999px; background: {{ g.bg }}; transition: background .3s ease;"></span></sc-for></div>
+          </div>
+        </sc-if>
+        <div ref="{{ msgRef }}" sc-camel-on-scroll="{{ onMsgScroll }}" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 8px clamp(16px, 3vw, 28px) 24px;">
+          <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ true }}">
+            <div data-screen-label="Welcome" style="margin: auto; width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0 32px; animation: tqIn var(--tq-in,.28s) ease-out;">
+              <div style="position: relative; width: 60px; height: 60px; margin-bottom: 22px;">
+                <div style="position: absolute; inset: -18px; border-radius: 50%; background: radial-gradient(circle, rgba(94,217,188,.32) 0%, rgba(127,211,230,.12) 45%, rgba(94,217,188,0) 72%); animation: tqGlow 4s ease-in-out infinite; animation-play-state: var(--tq-play,running);"></div>
+                {{ welcomeAvatar }}
+              </div>
+              <h1 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -0.02em;">Ready when you are.</h1>
+              <ul aria-label="How this interview works" style="margin: 24px 0 0; padding: 0; list-style: none; width: 100%; max-width: 460px; display: flex; flex-direction: column; border: 1px solid #DADADA; border-radius: 12px; background: #FFFFFF; text-align: left; overflow: hidden;">
+                <li style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;"><span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; background: #E9F6F1; color: #007E65; display: flex; align-items: center; justify-content: center;"><i class="hgi-stroke hgi-clock-01" style="font-size: 15px;"></i></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><strong style="font-size: 14px; line-height: 20px; font-weight: 700; color: var(--tq-p,#16211E);">Adaptive interview length</strong><span style="font-size: 13px; line-height: 20px; color: var(--tq-s,#4A5852); text-wrap: pretty;">Follow-up questions are based on your responses, so the duration may vary from candidate to candidate.</span></span></li>
+                <li style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-top: 1px solid #EDEFEE;"><span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; background: #E9F6F1; color: #007E65; display: flex; align-items: center; justify-content: center;"><i class="hgi-stroke hgi-bubble-chat" style="font-size: 15px;"></i></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><strong style="font-size: 14px; line-height: 20px; font-weight: 700; color: var(--tq-p,#16211E);">Well-developed answers</strong><span style="font-size: 13px; line-height: 20px; color: var(--tq-s,#4A5852); text-wrap: pretty;">Clear answers with real examples help us understand your skills better.</span></span></li>
+              </ul>
+              <button sc-camel-on-click="{{ chip.ready }}" style="margin-top: 24px; height: 48px; padding: 0 26px; border-radius: 999px; border: none; background: var(--tq-accent,#007E65); color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,126,101,.22); transition: transform .12s ease, box-shadow .15s ease, filter .15s ease;" style-hover="transform: translateY(-1px); box-shadow: 0 10px 28px rgba(0,126,101,.28);" style-active="transform: scale(.98);">Start AI Interview<i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true" style="font-size: 18px;"></i></button>
+              <div style="margin-top: 28px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--tq-t,#60716B);"><i class="hgi-stroke hgi-security-check" aria-hidden="true" style="font-size: 15px;"></i>Your camera and screen are recorded for this session.</div>
+            </div>
+          </sc-if>
+
+          <div style="width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+            <sc-for list="{{ rows }}" as="m" hint-placeholder-count="0">
+              <sc-if value="{{ m.isDivider }}">
+                <div style="display: flex; align-items: center; gap: 14px; padding-top: 8px; animation: tqIn var(--tq-in,.28s) ease-out;">
+                  <div style="flex: 1; height: 1px; background: #EDEDED;"></div>
+                  <span style="font-size: 12px; font-weight: 600; color: var(--tq-t,#60716B); letter-spacing: .01em;">{{ m.text }}</span>
+                  <div style="flex: 1; height: 1px; background: #EDEDED;"></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ m.isAi }}">
+                <div style="display: flex; gap: 14px; align-items: flex-start; animation: tqIn var(--tq-in,.28s) ease-out;">
+                  <sc-if value="{{ m.showAvatar }}">{{ m.avatar }}</sc-if>
+                  <sc-if value="{{ m.spacer }}"><div style="width: 30px; flex-shrink: 0;"></div></sc-if>
+                  <div style="flex: 1; min-width: 0; padding-top: 3px; font-size: 15px; line-height: 1.7; color: var(--tq-p,#16211E); white-space: pre-line; text-wrap: pretty;">{{ m.text }}<sc-if value="{{ m.streaming }}"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #007E65, #5ED9BC); margin-left: 6px; vertical-align: 1px; animation: tqGlow 1s ease-in-out infinite; animation-play-state: var(--tq-play,running);"></span></sc-if></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ m.isUser }}">
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; animation: tqIn var(--tq-in,.28s) ease-out;">
+                  <div style="max-width: min(560px, 80%); background: #F4F4F4; border-radius: 20px; padding: 10px 16px; font-size: 15px; line-height: 1.6; color: var(--tq-p,#16211E); white-space: pre-wrap; overflow-wrap: anywhere;">{{ m.text }}</div>
+                  <sc-if value="{{ m.undoable }}">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--tq-t,#60716B);">
+                      <span>Sending…</span>
+                      <button sc-camel-on-click="{{ m.onUndo }}" style="height: 24px; padding: 0 8px; border: none; border-radius: 6px; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--tq-accent,#007E65); cursor: pointer;" style-hover="background: #EFFDF6;">Undo</button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{ m.isSubmit }}">
+                <div role="status" aria-live="polite" style="display: flex; gap: 14px; align-items: flex-start; animation: tqIn var(--tq-in,.28s) ease-out;">
+                  <div style="width: 30px; flex-shrink: 0;"></div>
+                  <div style="flex: 1; max-width: 400px; border: 1px solid #DADADA; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 4px 18px rgba(0,0,0,.04);">
+                    <div style="font-size: 13.5px; font-weight: 700;">Submitting your interview</div>
+                    <sc-for list="{{ m.steps }}" as="st" hint-placeholder-count="3">
+                      <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: {{ st.color }}; transition: color .2s ease;">
+                        <sc-if value="{{ st.done }}"><span style="width: 20px; height: 20px; border-radius: 50%; background: var(--tq-accent,#007E65); display: flex; align-items: center; justify-content: center; flex-shrink: 0; animation: tqPop .2s ease-out;"><i class="hgi-stroke hgi-tick-02" aria-hidden="true" style="font-size: 13px; color: #FFFFFF;"></i></span></sc-if>
+                        <sc-if value="{{ st.active }}"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #D8EEE6; border-top-color: var(--tq-accent,#007E65); flex-shrink: 0; animation: tqSpin .8s linear infinite; animation-play-state: var(--tq-play,running);"></span></sc-if>
+                        <sc-if value="{{ st.pending }}"><span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #E3E6E5; flex-shrink: 0;"></span></sc-if>
+                        <span>{{ st.label }}</span>
+                      </div>
+                    </sc-for>
+                    <div style="font-size: 12px; color: var(--tq-t,#60716B);">Please keep this window open for a moment.</div>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ m.isThinking }}">
+                <div style="display: flex; gap: 14px; align-items: flex-start; animation: tqIn var(--tq-in,.28s) ease-out;">
+                  <sc-if value="{{ m.showAvatar }}">{{ m.avatar }}</sc-if>
+                  <sc-if value="{{ m.spacer }}"><div style="width: 30px; flex-shrink: 0;"></div></sc-if>
+                  <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0; padding-top: 5px;">
+                    <sc-for list="{{ m.thinkDone }}" as="d" hint-placeholder-count="0">
+                      <div style="display: flex; align-items: center; gap: 7px; font-size: 13px; line-height: 18px; color: var(--tq-t,#60716B); animation: tqIn var(--tq-in,.28s) ease-out;"><i class="hgi-stroke hgi-tick-02" aria-hidden="true" style="font-size: 15px; color: var(--tq-accent,#007E65);"></i>{{ d.label }}</div>
+                    </sc-for>
+                    <span style="font-size: 14.5px; line-height: 20px; font-weight: 600; background: linear-gradient(90deg, #6B7C76 0%, #6B7C76 35%, #2BB3A3 45%, #F2C572 52%, #6B7C76 62%, #6B7C76 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: tqShimmer 2.2s linear infinite; animation-play-state: var(--tq-play,running);">{{ m.thinkLabel }}</span>
+                  </div>
+                </div>
+              </sc-if>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex-shrink: 0; padding: 4px clamp(16px, 3vw, 28px) 0;">
+          <div style="position: relative; width: 100%; max-width: 760px; margin: 0 auto;">
+            <sc-if value="{{ showJump }}" hint-placeholder-val="{{ false }}">
+              <button sc-camel-on-click="{{ jumpLatest }}" aria-label="Jump to latest message" title="Jump to latest message" style="position: absolute; left: 50%; top: -50px; margin-left: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--tq-b,#E3E6E5); background: #FFFFFF; box-shadow: 0 4px 14px rgba(20,33,30,.12); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: var(--tq-p,#16211E); z-index: 5; animation: tqPop .15s ease-out;" style-hover="background: #F4F5F5;"><i class="hgi-stroke hgi-arrow-down-02" aria-hidden="true" style="font-size: 18px;"></i></button>
+            </sc-if>
+            <sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px 14px; border-radius: 14px; background: #FFF8EB; border: 1px solid #F2DDB3; font-size: 13px; line-height: 1.5; color: #6E4A10;"><i class="hgi-stroke hgi-wifi-disconnected-01" aria-hidden="true" style="font-size: 17px; flex-shrink: 0;"></i>You're offline. Keep writing; you can send once you're reconnected. The timer keeps running.</div>
+            </sc-if>
+            <sc-if value="{{ lowTime }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px 14px; border-radius: 14px; background: #FDF2F2; border: 1px solid #F3CFCF; font-size: 13px; line-height: 1.5; color: #8A1530;"><i class="hgi-stroke hgi-clock-01" aria-hidden="true" style="font-size: 17px; flex-shrink: 0;"></i>Under a minute left. Send what you have now; unsent text isn't submitted when time runs out.</div>
+            </sc-if>
+            <sc-if value="{{ bottomComposer }}" hint-placeholder-val="{{ false }}">
+            <div style="width: 100%; border-radius: 28px; padding: 1.5px; background: {{ frameBg }}; background-size: {{ frameSize }}; animation: {{ frameAnim }}; animation-play-state: var(--tq-play,running); box-shadow: {{ cardShadow }}; transition: box-shadow .25s ease;">
+              <div style="background: #FFFFFF; border-radius: 26.5px; padding: 10px 10px 10px 22px; display: flex; align-items: flex-end; gap: 12px;">
+                <label for="tq-reply" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Type your answer</label>
+                <textarea id="tq-reply" ref="{{ taRef }}" rows="1" placeholder="Type your answer…" value="{{ draft }}" sc-camel-on-change="{{ onDraft }}" sc-camel-on-key-down="{{ onKey }}" sc-camel-on-focus="{{ onFocus }}" sc-camel-on-blur="{{ onBlur }}" style="flex: 1; min-width: 0; height: 36px; min-height: 36px; max-height: 156px; border: none; background: transparent; padding: 6px 0; font-family: inherit; font-size: 15px; line-height: 24px; color: var(--tq-p,#16211E); resize: none; overflow-y: auto;"></textarea>
+                <button aria-label="{{ sendAria }}" title="{{ sendAria }}" sc-camel-on-click="{{ sendOrStop }}" disabled="{{ cannotSend }}" style="width: 36px; height: 36px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; background: {{ sendBg }}; cursor: {{ sendCursor }}; transition: background .2s ease, transform .1s ease;" style-active="transform: scale(.92);">
+                  <sc-if value="{{ showStop }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 3px; background: #FFFFFF; animation: tqPop .15s ease-out;"></span></sc-if><sc-if value="{{ showSendIcon }}" hint-placeholder-val="{{ true }}"><i class="hgi-stroke hgi-arrow-up-02" aria-hidden="true" style="font-size: 18px; color: {{ sendIcon }};"></i></sc-if>
+                </button>
+              </div>
+            </div>
+              <div style="margin-top: 8px; display: none; align-items: center; justify-content: center; gap: 6px 16px; flex-wrap: wrap; font-size: 12px; line-height: 18px; color: var(--tq-t,#60716B);"><span style="display: inline-flex; align-items: center; gap: 6px;"><kbd style="min-width: 20px; height: 18px; padding: 0 5px; border-radius: 4px; background: #EDEFEE; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--tq-s,#4A5852); display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 -1px 0 #DDE2E0;">Enter</kbd>to send</span><span style="display: inline-flex; align-items: center; gap: 6px;"><kbd style="min-width: 20px; height: 18px; padding: 0 5px; border-radius: 4px; background: #EDEFEE; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--tq-s,#4A5852); display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 -1px 0 #DDE2E0;">Shift</kbd><span aria-hidden="true">+</span><kbd style="min-width: 20px; height: 18px; padding: 0 5px; border-radius: 4px; background: #EDEFEE; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--tq-s,#4A5852); display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 -1px 0 #DDE2E0;">Enter</kbd>new line</span></div>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+
+  <div aria-live="assertive" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{ timeAnnounce }}</div>
+  <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{ announce }}</div>
+  {{ sparkleFx }}
+  <footer style="flex-shrink: 0; height: 34px; display: flex; background: #F7F7F7;">
+    <sc-if value="{{ footPanel }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 0 1 380px; min-width: 280px; background: #FFFFFF; border-right: 1px solid #E3E6E5;"><div style="height: 100%; padding: 0 24px; display: flex; align-items: center; gap: 4px;"><span style="font-size: 11px; color: var(--tq-t,#60716B);">Powered by</span><img src="assets/mcq/logo.png?v=2" alt="TunnelQuiz" style="height: 13px; width: auto; display: block;"></div></div>
+    </sc-if>
+    <sc-if value="{{ footRail }}" hint-placeholder-val="{{ false }}">
+      <div style="flex-shrink: 0; width: 56px; border-right: 1px solid #E3E6E5;"></div>
+    </sc-if>
+  </footer>
+
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div sc-camel-on-click="{{ closeConfirm }}" style="position: fixed; inset: 0; z-index: 80; background: rgba(22,33,30,.40); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px;">
+      <div ref="{{ confirmPanel }}" sc-camel-on-click="{{ stop }}" sc-camel-on-key-down="{{ onPanelKey }}" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="tq-confirm-title" style="position: relative; width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; padding: 6px 6px 0; background: #F3F4F4; border: 1px solid #DADADA; border-radius: 16px; box-shadow: 0 1px 2px rgba(22,33,30,.05), 0 16px 40px -12px rgba(22,33,30,.30); outline: none; animation: tqPop .18s ease-out;"><button sc-camel-on-click="{{ closeConfirm }}" aria-label="Close" style="position: absolute; top: 22px; right: 22px; width: 28px; height: 28px; border-radius: 6px; border: none; background: transparent; color: #60716B; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1;" style-hover="background: #F3F5F4; color: #16211E;"><i class="hgi-stroke hgi-cancel-01" aria-hidden="true" style="font-size: 16px;"></i></button>
+          <div style="padding-bottom: 20px; background: #FFFFFF; border: 1px solid #DADADA; border-radius: 12px; box-shadow: 0 1px 2px rgba(22,33,30,.04);">
+            <div style="padding: 20px 20px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px;">
+              <sc-if value="{{ sp.isWarn }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0; margin: 4px; border-radius: 12px; background: linear-gradient(180deg, #FFF8EC 0%, #FFEFD6 100%); color: #B86E00; border: 1px solid #F5D7A6; box-shadow: 0 0 0 4px #FFF6E8, 0 0 0 5px #F8E4C3, 0 2px 6px rgba(184,110,0,.12), inset 0 1px 0 rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center;"><i class="hgi-stroke hgi-alert-02" style="font-size: 20px;"></i></span></sc-if>
+              <sc-if value="{{ sp.isDone }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0; margin: 4px; border-radius: 12px; background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%); color: #007E65; border: 1px solid #E3E6E5; box-shadow: 0 0 0 4px #F3F4F4, 0 0 0 5px #E8EAEA, 0 2px 4px rgba(22,33,30,.06), inset 0 -1px 0 rgba(22,33,30,.04); display: flex; align-items: center; justify-content: center;"><i class="hgi-stroke hgi-checkmark-circle-02" style="font-size: 20px;"></i></span></sc-if>
+              <h2 id="tq-confirm-title" style="margin: 0; max-width: none; padding-right: 24px; white-space: nowrap; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.015em; color: #16211E; text-wrap: balance;">{{ sp.title }}</h2>
+            </div>
+            <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px;">
+              <dl style="margin: 0; border: 1px solid #E3E6E5; border-radius: 8px; overflow: hidden;">
+                <div style="min-height: 40px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #F7F9F8;">
+                  <dt style="display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; line-height: 20px; font-weight: 500; color: #4A5852;"><i class="hgi-stroke hgi-clock-01" aria-hidden="true" style="width: 8px; display: inline-flex; justify-content: center; font-size: 14px; color: #60716B;"></i>Time remaining</dt>
+                  <dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; color: #16211E; font-variant-numeric: tabular-nums;">{{ sp.time }}</dd>
+                </div>
+                <sc-for list="{{ sp.stats }}" as="st" hint-placeholder-count="2">
+                  <div style="min-height: 40px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #E3E6E5;">
+                    <dt style="display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; line-height: 20px; font-weight: 500; color: #4A5852;"><span aria-hidden="true" style="width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: {{ st.dot }}; box-shadow: inset 0 0 0 1.5px {{ st.bd }};"></span>{{ st.label }}</dt>
+                    <dd style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; color: #16211E; font-variant-numeric: tabular-nums;">{{ st.value }}</dd>
+                  </div>
+                </sc-for>
+              </dl>
+              
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 14px 14px;">
+            <button sc-camel-on-click="{{ closeConfirm }}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #DADADA; background: #FFFFFF; color: #16211E; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; box-shadow: 0 1px 2px rgba(22,33,30,.06); transition: background .15s ease, border-color .15s ease;" style-hover="background: #FAFBFA; border-color: #C5CFCB;" style-active="background: #EEF1F0;">{{ sp.back }}</button>
+            <button sc-camel-on-click="{{ confirmSubmit }}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: none; background: #007E65; color: #FFFFFF; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 1px 2px rgba(0,60,48,.24), inset 0 1px 0 rgba(255,255,255,.12); transition: background .15s ease;" style-hover="background: #006C57;" style-active="background: #005C4A;">{{ sp.cta }}</button>
+          </div>
+          </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;sample&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;onSubmitted&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(reason: string) =&gt; void&quot;}}">
+const TQ_MMSS = (sec) => { const v = Math.max(0, Math.floor(isFinite(sec) ? sec : 0)); return String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0"); };
+const TQ_SP = (o) => ({ back: "Cancel", cta: "Submit Test", title: "Submit your test?", ...o, ...(o.isWarn ? { title: "Are you sure you want to end the test?", cta: "Submit", back: "Cancel" } : { title: "Submit your test?", cta: "Submit Test", back: "Cancel" }), isWarn: !!o.isWarn, isDone: !o.isWarn, stats: o.stats.map(([label, value, kind], i) => ({ label, value: String(value), hasDot: kind !== "n", dot: { a: "#007E65", u: "#FFFFFF", r: "#F2C572", n: "transparent" }[kind], bd: { a: "#007E65", u: "#9AA8A2", r: "#B7791F", n: "transparent" }[kind], sep: i ? "1px solid #E3E6E5" : "none" })) });
+const QUESTIONS = [
+  "First, for the 'High proctoring risk' state, what should change in the header and on the affected row, and why does that matter for whoever's reviewing candidates?",
+  "How would you handle the 'Many tests' state differently from a normal result view, and why not just reuse cards?",
+  "Suppose a test has no pass mark configured. Why is showing a default 'Pass' worse than showing nothing, from a trust standpoint?",
+  "In the 'In progress' state, why hide the decision buttons instead of just disabling them?",
+  "What should the 'Loading' state show, and why is a fake value like '00.0' worse than a skeleton row?",
+  "For 'Submitted, needs marking', how would you make sure nobody mistakes the provisional score for a final one?",
+  "What changes for the evaluator between 'Submitted, needs marking' and 'Fully graded'?",
+  "Last one: if you could add one state that isn't in the spec, what would it be and why?",
+];
+const ACKS = [
+  "Good, that ties the visual cue to an actual safeguard, not just a color.",
+  "That's a solid read on it. Let's keep going.",
+  "Clear reasoning, thanks.",
+  "Makes sense. That protects the evaluator from acting too early.",
+  "Good point about trust in the numbers.",
+  "Nicely specific.",
+  "That's a useful distinction.",
+];
+const CHIPS = {
+  ready: { label: "Start AI Interview", reply: "Great, let's begin." },
+  scoring: { label: "How will I be scored?", reply: "Each answer is scored on how specific and well reasoned it is. Referring to the states in the spec directly helps most, and answers that explain your thinking tend to score higher. Let's begin." },
+  revisit: { label: "Can I go back to a question?", reply: "Questions come one at a time and you can't jump back, but you're welcome to refine an earlier point in any later answer. Let's begin." },
+};
+const SAMPLE = [
+  "The header gets a red risk pill so the reviewer sees it before anything else, and the affected row shows a red flag count so they know which test triggered it. The reasons strip explains why. The extra confirmation before shortlisting matters most: it stops someone acting on a score they haven't sanity-checked.",
+  "Seven cards would push most results below the fold and make comparison hard. A compact table at ~44px per row keeps every test visible at once, so the reviewer can scan marks and results in a single column without scrolling or expanding anything.",
+  "A default 'Pass' is a claim the system can't back up. If a reviewer trusts it and later finds there was no threshold, they stop trusting every result. A grey 'No pass mark' is honest and tells them they need to judge it themselves.",
+];
+const SPEC = [
+  { id: "s1", label: "Submitted, needs marking", body: 'The row reads "— / 20 · Needs marking" with a "Mark now" button. The overall score is labelled provisional. Don\'t show a result for that test.' },
+  { id: "s2", label: "Fully graded", body: "Every row shows marks, %, pass mark, and result. The overall score is final and decision buttons are prominent." },
+  { id: "s3", label: "High proctoring risk", body: "Show a red risk pill in the header, a red flag count on the affected test row, and a reasons strip. Consider an extra confirmation before someone shortlists a high-risk candidate who hasn't been reviewed." },
+  { id: "s4", label: "Many tests (7)", body: "Use a compact table rather than cards, with all rows visible and no collapsing. At about 44px per row, seven tests fit above the fold." },
+  { id: "s5", label: "No pass mark set", body: 'Show "No pass mark" in grey in the Result column. Never show a default "Pass."' },
+  { id: "s6", label: "In progress", body: 'Show a live badge, "Test 2 of 3 · 12 min left." Completed tests show their marks, the current test shows "In progress," later tests show "Not started." Hide the decision buttons.' },
+  { id: "s7", label: "Loading", body: 'Show skeleton rows matching the table shape. Never show fake values like "–" or "00.0."' },
+];
+const TICKS = [[50,14,50,4],[57.48,14.79,59.56,5.01],[64.64,17.11,68.71,7.98],[71.16,20.88,77.04,12.79],[76.75,25.91,84.18,19.22],[81.18,32,89.84,27],[84.24,38.88,93.75,35.79],[85.8,46.24,95.75,45.19],[85.8,53.76,95.75,54.81],[84.24,61.12,93.75,64.21],[81.18,68,89.84,73],[76.75,74.09,84.18,80.78],[71.16,79.12,77.04,87.21],[64.64,82.89,68.71,92.02],[57.48,85.21,59.56,94.99],[50,86,50,96],[42.52,85.21,40.44,94.99],[35.36,82.89,31.29,92.02],[28.84,79.12,22.96,87.21],[23.25,74.09,15.82,80.78],[18.82,68,10.16,73],[15.76,61.12,6.25,64.21],[14.2,53.76,4.25,54.81],[14.2,46.24,4.25,45.19],[15.76,38.88,6.25,35.79],[18.82,32,10.16,27],[23.25,25.91,15.82,19.22],[28.84,20.88,22.96,12.79],[35.36,17.11,31.29,7.98],[42.52,14.79,40.44,5.01]];
+const STRAND_A = "M13.6 8.0 L14.37 8.84 L14.67 9.79 L14.33 10.62 L13.43 11.14 L12.3 11.3 L11.28 11.28 L10.59 11.38 L10.22 11.84 L9.95 12.7 L9.54 13.75 L8.87 14.61 L8.0 14.95 L7.13 14.61 L6.46 13.75 L6.05 12.7 L5.78 11.84 L5.41 11.38 L4.72 11.28 L3.7 11.3 L2.57 11.14 L1.67 10.62 L1.33 9.79 L1.63 8.84 L2.4 8.0 L3.26 7.38 L3.85 6.89 L3.98 6.33 L3.73 5.54 L3.42 4.48 L3.37 3.37 L3.78 2.5 L4.62 2.14 L5.66 2.35 L6.64 2.93 L7.41 3.51 L8.0 3.75 L8.59 3.51 L9.36 2.93 L10.34 2.35 L11.38 2.14 L12.22 2.5 L12.63 3.37 L12.58 4.48 L12.27 5.54 L12.02 6.33 L12.15 6.89 L12.74 7.38 L13.6 8.0Z";
+const STRAND_B = "M13.6 8.0 L12.74 8.62 L12.15 9.11 L12.02 9.67 L12.27 10.46 L12.58 11.52 L12.63 12.63 L12.22 13.5 L11.38 13.86 L10.34 13.65 L9.36 13.07 L8.59 12.49 L8.0 12.25 L7.41 12.49 L6.64 13.07 L5.66 13.65 L4.62 13.86 L3.78 13.5 L3.37 12.63 L3.42 11.52 L3.73 10.46 L3.98 9.67 L3.85 9.11 L3.26 8.62 L2.4 8.0 L1.63 7.16 L1.33 6.21 L1.67 5.38 L2.57 4.86 L3.7 4.7 L4.72 4.72 L5.41 4.62 L5.78 4.16 L6.05 3.3 L6.46 2.25 L7.13 1.39 L8.0 1.05 L8.87 1.39 L9.54 2.25 L9.95 3.3 L10.22 4.16 L10.59 4.62 L11.28 4.72 L12.3 4.7 L13.43 4.86 L14.33 5.38 L14.67 6.21 L14.37 7.16 L13.6 8.0Z";
+QUESTIONS.splice(5, 2);
+const N = QUESTIONS.length;
+const CANDIDATE = "Ayush Shrivastav";
+const SUBMIT_STEPS = ["Saving your answers", "Uploading your session recording", "Sending to the hiring team"];
+const RATING_LABELS = ["Poor", "Fair", "Good", "Very good", "Excellent"];
+const makeRef = () => { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r = ""; for (let i = 0; i < 8; i++) r += c[Math.floor(Math.random() * c.length)]; return `TQ-${r.slice(0, 4)}-${r.slice(4)}`; };
+const FONT_STEPS = [{ size: "14.5px", zoom: 1, aria: "Default text size" }, { size: "16.5px", zoom: 1.12, aria: "Large text size" }, { size: "18.5px", zoom: 1.26, aria: "Larger text size" }, { size: "20.5px", zoom: 1.4, aria: "Largest text size" }];
+const ACCENT_VAR = "var(--tq-accent,#007E65)";
+let uid = 0;
+const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+const clock = (d) => { let h = d.getHours(); const m = d.getMinutes(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return `${h}:${String(m).padStart(2, "0")} ${ap}`; };
+
+class Component extends DCLogic {
+  msgRef = React.createRef(); taRef = React.createRef();
+  a11yBtn = React.createRef(); a11yPanel = React.createRef();
+  howBtn = React.createRef(); howPanel = React.createRef();
+  confirmPanel = React.createRef(); doneHeading = React.createRef(); asideBtn = React.createRef();
+  stick = true;
+  timers = [];
+  state = this.seed(this.props.previewState);
+
+  total() { return Math.max(1, this.props.durationMinutes ?? 20) * 60; }
+
+  seed(preview) {
+    const total = this.total();
+    const base = { phase: "welcome", messages: [], draft: "", thinking: false, qIndex: 0, answered: 0, remaining: total, elapsed: 0, expanded: false, open: null, fontStep: 0, highContrast: false, reduceMotion: false, focused: false, tip: null, confirm: false, endReason: null, endedAt: null, narrow: false, drawerOpen: false, offline: false, submitting: null, sparkle: null, announce: "", showJump: false, thinkSteps: null, thinkStep: 0, refId: null, copied: false, rating: null, fbText: "", fbSent: false };
+    const reduced = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    base.reduceMotion = !!reduced;
+    if (!preview || preview === "welcome") return base;
+    const msgs = [{ id: "s-u0", type: "user", text: CHIPS.ready.label }, { id: "s-a0", type: "ai", text: CHIPS.ready.reply }];
+    for (let i = 0; i < 3; i++) {
+      msgs.push({ id: `s-d${i}`, type: "divider", text: `Question ${i + 1}` }, { id: `s-q${i}`, type: "ai", text: QUESTIONS[i] }, { id: `s-u${i + 1}`, type: "user", text: SAMPLE[i] }, { id: `s-k${i}`, type: "ai", text: ACKS[i] });
+    }
+    msgs.push({ id: "s-d3", type: "divider", text: `Question 4` }, { id: "s-q3", type: "ai", text: QUESTIONS[3] });
+    const s = { ...base, phase: "chat", messages: msgs, qIndex: 4, answered: 3, remaining: preview === "lowTime" ? 55 : Math.max(0, total - 412), elapsed: 412 };
+    if (preview === "complete") return { ...s, phase: "done", answered: N, endReason: "completed", endedAt: new Date(), refId: makeRef() };
+    return s;
+  }
+
+  componentDidMount() {
+    this.tick = setInterval(() => {
+      if (this.state.phase !== "chat" || this.busy()) return;
+      this.setState((p) => ({ elapsed: (p.elapsed || 0) + 1 }));
+    }, 1000);
+    this.onDocKey = (e) => { if (e.key === "Escape" && (this.state.open || this.state.confirm || this.state.drawerOpen)) this.setState({ open: null, confirm: false, drawerOpen: false }); };
+    document.addEventListener("keydown", this.onDocKey);
+    this.onResize = () => { const n = window.innerWidth / FONT_STEPS[this.state.fontStep].zoom < 900; if (n !== this.state.narrow) this.setState({ narrow: n, drawerOpen: false }); };
+    this.onNet = () => this.setState({ offline: !navigator.onLine });
+    window.addEventListener("resize", this.onResize); window.addEventListener("online", this.onNet); window.addEventListener("offline", this.onNet);
+    this.onUnload = (e) => { if (this.state.phase === "chat") { e.preventDefault(); e.returnValue = ""; } };
+    /* leave-site prompt disabled */
+    this.onResize(); this.onNet();
+    this.applyVars(); this.scrollDown();
+  }
+  componentWillUnmount() { clearInterval(this.tick); this.clearTimers(); document.removeEventListener("keydown", this.onDocKey); window.removeEventListener("resize", this.onResize); window.removeEventListener("online", this.onNet); window.removeEventListener("offline", this.onNet); window.removeEventListener("beforeunload", this.onUnload); }
+  componentDidUpdate(pp, ps) {
+    pp = pp || this.props; ps = ps || this.state;
+    if (pp.previewState !== this.props.previewState || pp.durationMinutes !== this.props.durationMinutes) { this.clearTimers(); this.setState(this.seed(this.props.previewState)); }
+    this.applyVars();
+    if (ps.fontStep !== this.state.fontStep) this.onResize();
+    if (ps.messages !== this.state.messages || ps.thinking !== this.state.thinking) this.scrollDown();
+    const ta = this.taRef.current;
+    if (ta && this._lastDraft !== this.state.draft) { this._lastDraft = this.state.draft; ta.style.height = "auto"; ta.style.height = `${Math.min(Math.max(ta.scrollHeight, 36), 156)}px`; }
+    if (ps.open !== this.state.open) {
+      const panel = this.state.open === "a11y" ? this.a11yPanel : this.state.open === "how" ? this.howPanel : null;
+      if (panel && panel.current) panel.current.focus();
+      else { const trig = ps.open === "a11y" ? this.a11yBtn : ps.open === "how" ? this.howBtn : null; trig && trig.current && trig.current.focus(); }
+    }
+    if (!ps.confirm && this.state.confirm && this.confirmPanel.current) this.confirmPanel.current.focus();
+    if (ps.confirm && !this.state.confirm && this.state.phase !== "done" && this.lastFocus && this.lastFocus.isConnected) this.lastFocus.focus();
+    if (!ps.drawerOpen && this.state.drawerOpen) setTimeout(() => this.asideBtn.current && this.asideBtn.current.focus(), 0);
+    if (ps.phase !== "done" && this.state.phase === "done") setTimeout(() => this.doneHeading.current && this.doneHeading.current.focus(), 50);
+  }
+
+  applyVars() {
+    const r = document.documentElement.style, hc = this.state.highContrast, rm = this.state.reduceMotion;
+    r.setProperty("--tq-p", hc ? "#000000" : "#16211E");
+    r.setProperty("--tq-s", hc ? "#000000" : "#4A5852");
+    r.setProperty("--tq-t", hc ? "#1A1A1A" : "#60716B");
+    r.setProperty("--tq-b", hc ? "#000000" : "#E3E6E5");
+    r.setProperty("--tq-accent", this.props.accent || "#007E65");
+    r.setProperty("--tq-zoom", String(FONT_STEPS[this.state.fontStep].zoom));
+    r.setProperty("--tq-play", rm ? "paused" : "running");
+    r.setProperty("--tq-in", rm ? "0s" : ".28s");
+  }
+  scrollDown() { const el = this.msgRef.current; if (el && this.stick) el.scrollTop = el.scrollHeight; }
+  onMsgScroll = () => { const el = this.msgRef.current; if (!el) return; const at = el.scrollHeight - el.scrollTop - el.clientHeight < 80; this.stick = at; if (at === !!this.state.showJump) this.setState({ showJump: !at }); };
+  announceQ(i, q) { this.setState({ announce: `Question ${i}. ${q}` }); }
+  later(fn, ms) { const id = setTimeout(fn, ms); this.timers.push(id); }
+  clearTimers() { this.timers.forEach(clearTimeout); this.timers = []; }
+  focusInput() { this.taRef.current && this.taRef.current.focus(); }
+
+  stream(id, full, done) {
+    let i = 0;
+    const step = () => {
+      const nx = full.indexOf(" ", i + 1); i = nx < 0 ? full.length : nx + 1;
+      const fin = i >= full.length;
+      this.setState((s) => ({ messages: s.messages.map((m) => (m.id === id ? { ...m, text: full.slice(0, i), streaming: !fin } : m)) }));
+      if (!fin) this.later(step, 34 + Math.random() * 38); else if (done) done();
+    };
+    step();
+  }
+
+  // TODO: replace the mock delay with a call to your AI backend and pass its reply to this.stream().
+  exchange(text, reply, nextQ, nextIdx, undo, after, opts = {}) {
+    const id = ++uid, mid = `u${id}`;
+    const steps = opts.steps || ["Reading your answer", "Checking it against the spec", "Evaluating your response"];
+    const think = opts.think ?? 3300, prep = opts.prep ?? 1300;
+    this.flow = { id, nextQ, nextIdx, after };
+    this.stick = true;
+    this.setState((s) => ({ phase: "chat", showJump: false, messages: [...s.messages, { id: mid, type: "user", text, undoable: !!undo }], draft: "" }));
+    const run = () => {
+      this.setState((s) => ({ thinking: true, thinkSteps: steps, thinkStep: 0, messages: s.messages.map((m) => (m.id === mid ? { ...m, undoable: false } : m)) }));
+      steps.forEach((_, i) => { if (i) this.later(() => this.setState({ thinkStep: i }), Math.round((think * i) / steps.length)); });
+      this.later(() => {
+        const rid = `a${id}r`;
+        this.setState((s) => ({ thinking: false, messages: [...s.messages, { id: rid, type: "ai", text: "", streaming: true }] }));
+        this.stream(rid, reply, () => {
+          if (nextQ == null) { this.flow = null; if (after) after(); return; }
+          this.setState({ thinking: true, thinkSteps: [`Preparing question ${nextIdx}`], thinkStep: 0 });
+          this.later(() => {
+            const qid = `a${id}q`;
+            this.setState((s) => ({ thinking: false, qIndex: nextIdx, messages: [...s.messages, { id: `d${id}`, type: "divider", text: `Question ${nextIdx}` }, { id: qid, type: "ai", text: "", streaming: true }] }));
+            this.stream(qid, nextQ, () => { this.flow = null; this.announceQ(nextIdx, nextQ); this.focusInput(); });
+          }, prep);
+        });
+      }, think);
+    };
+    if (!undo) return run();
+    this.pending = { id: mid, text, prevAnswered: undo.prevAnswered };
+    this.later(() => { this.pending = null; run(); }, 4000);
+  }
+
+  undo(id) {
+    const p = this.pending;
+    if (!p || p.id !== id) return;
+    this.clearTimers(); this.pending = null; this.flow = null;
+    this.setState((s) => ({ messages: s.messages.filter((m) => m.id !== id), draft: p.text, answered: p.prevAnswered, thinking: false }));
+    this.later(() => this.focusInput(), 0);
+  }
+
+  stopGen() {
+    if (this.pending) return this.undo(this.pending.id);
+    const f = this.flow;
+    if (!f) return;
+    this.clearTimers(); this.flow = null;
+    const qid = `a${f.id}q`;
+    this.setState((s) => {
+      let msgs = s.messages.map((m) => (m.streaming ? { ...m, streaming: false } : m));
+      if (f.nextQ != null) {
+        if (msgs.some((m) => m.id === qid)) msgs = msgs.map((m) => (m.id === qid ? { ...m, text: f.nextQ } : m));
+        else msgs = [...msgs, { id: `d${f.id}`, type: "divider", text: `Question ${f.nextIdx}` }, { id: qid, type: "ai", text: f.nextQ }];
+      }
+      msgs = msgs.filter((m) => !(m.type === "ai" && !m.text));
+      return { messages: msgs, thinking: false, qIndex: f.nextQ != null ? f.nextIdx : s.qIndex };
+    }, () => { if (f.nextQ == null) { if (f.after) f.after(); } else { this.announceQ(f.nextIdx, f.nextQ); this.focusInput(); } });
+  }
+
+  sparkleStart() {
+    if (this.state.sparkle || this.busy() || this.state.phase !== "welcome") return;
+    if (this.state.reduceMotion) return this.chip("ready");
+    this.setState({ sparkle: { key: Date.now() } });
+    this.later(() => this.chip("ready"), 2150);
+    this.later(() => this.setState({ sparkle: null }), 2700);
+  }
+
+  startSubmitting() {
+    this.setState((s) => ({ submitting: 0, messages: [...s.messages, { id: "submit", type: "submit" }] }));
+    [1, 2, 3].forEach((n) => this.later(() => this.setState({ submitting: n }), 900 * n));
+    this.later(() => this.end("completed"), 900 * 3 + 800);
+  }
+
+  busy() { return this.state.thinking || this.state.submitting != null || this.state.messages.some((m) => m.streaming || m.undoable); }
+
+  send() {
+    const s = this.state, text = s.draft.trim();
+    if (!text || this.busy() || s.offline || s.phase === "done" || s.answered >= N) return;
+    if (s.phase === "welcome") return this.exchange(text, "Thanks! Let's begin.", QUESTIONS[0], 1);
+    const qi = s.qIndex;
+    this.setState({ answered: Math.min(N, s.answered + 1) });
+    const undo = { prevAnswered: s.answered };
+    if (qi < N) this.exchange(text, ACKS[(qi - 1) % ACKS.length], QUESTIONS[qi], qi + 1, undo);
+    else this.exchange(text, `That's the last question. Thank you, ${CANDIDATE.split(" ")[0]}. Your interview is complete. I'm submitting it to the hiring team now.`, null, qi, undo, () => this.startSubmitting());
+  }
+
+  chip(key) { if (this.busy() || this.state.phase !== "welcome") return; this.exchange(CHIPS[key].label, CHIPS[key].reply, QUESTIONS[0], 1, null, null, { steps: ["Getting your interview ready"], think: 800, prep: 900 }); }
+
+  end(reason) {
+    this.clearTimers(); this.pending = null;
+    if (this.props.onSubmitted) setTimeout(() => this.props.onSubmitted(reason), 0);
+    this.setState((s) => ({ phase: "done", endReason: reason, endedAt: new Date(), refId: makeRef(), submitting: null, drawerOpen: false, confirm: false, open: null, thinking: false, messages: s.messages.map((m) => (m.streaming ? { ...m, streaming: false } : m)) }));
+  }
+
+  onPanelKey = (e) => {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); this.setState({ open: null, confirm: false }); return; }
+    if (e.key !== "Tab") return;
+    const f = e.currentTarget.querySelectorAll("button, [href], input, textarea, [tabindex]:not([tabindex='-1'])");
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === e.currentTarget)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+
+  tipFor(id) { return { on: () => this.setState({ tip: id }), off: () => this.setState((s) => (s.tip === id ? { tip: null } : null)), toggle: () => this.setState((s) => ({ tip: s.tip === id ? null : id })), show: this.state.tip === id }; }
+
+  renderVals() {
+    const s = this.state, total = this.total();
+    const busy = this.busy();
+    const woven = (key, size, spin) => React.createElement("div", { key, style: { width: size, height: size, position: "relative", flexShrink: 0 } },
+      React.createElement("svg", { width: Math.round(size * 0.75), height: Math.round(size * 0.75), viewBox: "0 0 16 16", style: { position: "absolute", top: "12.5%", left: "12.5%", animation: `tqSpin ${spin}s linear infinite`, animationPlayState: "var(--tq-play,running)", filter: "drop-shadow(0 0 3px rgba(0,126,101,.5)) drop-shadow(0 0 6px rgba(0,126,101,.27))" } },
+        React.createElement("defs", null,
+          React.createElement("linearGradient", { id: `ga-${key}`, x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+            React.createElement("stop", { offset: "0%", stopColor: "#02241D" }), React.createElement("stop", { offset: "50%", stopColor: this.props.accent || "#007E65" }), React.createElement("stop", { offset: "100%", stopColor: "#0A5245" })),
+          React.createElement("linearGradient", { id: `gb-${key}`, x1: "100%", y1: "0%", x2: "0%", y2: "100%" },
+            React.createElement("stop", { offset: "0%", stopColor: "#5ED9BC" }), React.createElement("stop", { offset: "50%", stopColor: "#CFF8EA" }), React.createElement("stop", { offset: "100%", stopColor: "#5ED9BC" }))),
+        React.createElement("path", { d: STRAND_A, fill: "none", stroke: `url(#ga-${key})`, strokeWidth: 1.7, strokeLinejoin: "round", strokeLinecap: "round" }),
+        React.createElement("path", { d: STRAND_B, fill: "none", stroke: `url(#gb-${key})`, strokeWidth: 1.7, strokeLinejoin: "round", strokeLinecap: "round" })));
+    const avStyle = this.props.avatarStyle || "aura";
+    const avatar = (key, size, spin) => {
+      if (avStyle === "woven") return woven(key, size, spin);
+      const h = React.createElement, busyAv = spin < 3;
+      const accent = this.props.accent || "#007E65";
+      const iconGrad = { background: "linear-gradient(135deg, #007E65 0%, #2BB3A3 45%, #7FD3E6 70%, #D99A2B 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitTextFillColor: "transparent" };
+      if (avStyle === "aura") {
+        const ring = Math.max(1.5, size / 22);
+        return h("div", { key, "aria-hidden": true, style: { width: size, height: size, position: "relative", flexShrink: 0, borderRadius: "50%", boxShadow: busyAv ? "0 0 0 3px rgba(94,217,188,.18), 0 4px 14px rgba(0,126,101,.28)" : "0 2px 8px rgba(0,126,101,.14)", transition: "box-shadow .4s ease" } },
+          h("div", { style: { position: "absolute", inset: 0, borderRadius: "50%", background: "conic-gradient(from 0deg, #007E65, #5ED9BC, #F2C572, #7FD3E6, #007E65)", animation: `tqSpin ${busyAv ? 1.4 : 8}s linear infinite`, animationPlayState: "var(--tq-play,running)" } }),
+          h("div", { style: { position: "absolute", inset: ring, borderRadius: "50%", background: "radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F2FBF7 100%)", display: "flex", alignItems: "center", justifyContent: "center" } },
+            h("i", { className: "hgi-stroke hgi-ai-magic", style: { ...iconGrad, display: "inline-block", fontSize: Math.round(size * 0.5), lineHeight: 1, animation: busyAv ? "tqSpark 1.3s ease-in-out infinite" : "none", animationPlayState: "var(--tq-play,running)" } })));
+      }
+      const soft = avStyle === "soft";
+      return h("div", { key, "aria-hidden": true, style: { width: size, height: size, position: "relative", flexShrink: 0 } },
+        h("div", { style: { position: "absolute", inset: 0, borderRadius: "50%", background: soft ? "#EFFDF6" : accent, border: soft ? "1px solid #CDEBDF" : "none", display: "flex", alignItems: "center", justifyContent: "center" } },
+          h("i", { className: "hgi-stroke hgi-ai-magic", style: { fontSize: Math.round(size * 0.5), lineHeight: 1, color: soft ? accent : "#FFFFFF" } })),
+        busyAv ? h("div", { style: { position: "absolute", inset: -4, borderRadius: "50%", border: "2px solid transparent", borderTopColor: accent, borderRightColor: "rgba(0,126,101,.25)", animation: "tqSpin .9s linear infinite", animationPlayState: "var(--tq-play,running)" } }) : null);
+    };
+
+    let last = null;
+    const rows = s.messages.filter((m) => m.type !== "divider").map((m) => {
+      const r = { ...m, isAi: m.type === "ai", isUser: m.type === "user", isDivider: m.type === "divider", isThinking: false, streaming: !!m.streaming };
+      r.showAvatar = r.isAi && last !== "ai"; r.spacer = r.isAi && last === "ai";
+      r.undoable = !!m.undoable; if (r.undoable) r.onUndo = () => this.undo(m.id);
+      r.isSubmit = m.type === "submit";
+      if (r.isSubmit) r.steps = SUBMIT_STEPS.map((label, i) => { const st = s.submitting ?? 3; return { label, done: i < st, active: i === st, pending: i > st, color: i <= st ? "var(--tq-p,#16211E)" : "var(--tq-t,#60716B)" }; });
+      if (r.showAvatar) r.avatar = avatar(`m-${m.id}`, 30, m.streaming ? 1.1 : 14);
+      last = m.type; return r;
+    });
+    const tSteps = s.thinkSteps || ["Evaluating your response"], tIdx = Math.min(s.thinkStep || 0, tSteps.length - 1);
+    if (s.thinking) rows.push({ id: "thinking", isThinking: true, thinkLabel: tSteps[tIdx] + "…", thinkDone: tSteps.slice(0, tIdx).map((l, i) => ({ id: i, label: l })), showAvatar: last !== "ai", spacer: last === "ai", avatar: last !== "ai" ? avatar("m-thinking", 30, 1.1) : null });
+
+    const el = Math.max(0, s.elapsed || 0), rem = Infinity, frac = (el % 3600) / 3600;
+    const tone = rem <= 60
+      ? { color: "#B6133A", bg: "#FDF2F2", border: "#F3CFCF", track: "#F1D6D6", digits: "#B6133A", label: "Under 1 min", anim: "tqCritical 1.6s ease-in-out infinite" }
+      : rem <= 300
+        ? { color: "#B7791F", bg: "#FFF8EB", border: "#F2DDB3", track: "#EFE0C2", digits: "#8A5A12", label: "Under 5 min", anim: "none" }
+        : { color: this.props.accent || "#007E65", bg: "#EFFDF6", border: "#CDEBDF", track: "#D3EADF", digits: "#16211E", label: "Elapsed", anim: "none" };
+    const paused = s.phase === "chat" && busy && s.submitting == null;
+    if (paused) tone.label = "Paused";
+    const tp = TICKS.length * frac, full = Math.floor(tp), part = tp - full;
+    const ticks = TICKS.map((c, i) => { const lead = i === full && part > 0; return { x1: c[0], y1: c[1], x2: c[2], y2: c[3], stroke: i < full || lead ? tone.color : tone.track, op: lead ? 0.2 + 0.8 * part : 1 }; });
+
+    const words = s.draft.trim() ? s.draft.trim().split(/\s+/).length : 0;
+    const canSend = words > 0 && !busy;
+    const showStop = busy && s.submitting == null && s.phase !== "done";
+    const isDone = s.phase === "done";
+    const unanswered = N - s.answered;
+    const mins = Math.ceil(rem / 60);
+    let warn = "", warnTitle = "";
+    if (unanswered > 0) { warnTitle = "Interview incomplete"; warn = "Submitting now will end the interview. Only your submitted responses will be evaluated."; }
+    if (s.draft.trim()) { if (!warnTitle) warnTitle = "You have an unsent reply"; warn = (warn ? warn + " " : "") + "Your unsent reply won’t be included."; }
+    this._cw = { warnTitle, replies: s.answered, used: mmss(el) };
+    const tips = {}; ["proctor", "ai", "monitor", "timer", "expand", "a11y", "ref", "aiBadge", "answer", "submit", "refid"].forEach((k) => (tips[k] = this.tipFor(k)));
+    tips.a11y.showIdle = tips.a11y.show && s.open !== "a11y";
+    const knob = (on) => (on ? "translateX(16px)" : "translateX(0)");
+
+    return {
+      tips, rows, spec: SPEC, ticks, tone,
+      sparkleFx: (() => {
+        const sp = s.sparkle; if (!sp) return null;
+        const h = React.createElement, star = "polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%)";
+        const pts = [[-120,-70,12,300],[128,-54,9,520],[-92,78,8,760],[112,88,13,420],[-160,8,7,900],[164,-6,8,640],[0,-128,10,820],[-40,120,7,1050],[54,-112,6,1150],[-150,-118,6,1250]];
+        const grads = ["linear-gradient(135deg,#5ED9BC,#007E65)", "linear-gradient(135deg,#9BDDF0,#2BB3A3)", "linear-gradient(135deg,#F2C572,#5ED9BC)"];
+        return h("div", { key: sp.key, role: "status", "aria-live": "polite", style: { position: "fixed", inset: 0, zIndex: 90, pointerEvents: "none", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.72)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", animation: "tqVeil 2.7s ease-in-out forwards" } },
+          h("div", { style: { position: "relative", display: "flex", flexDirection: "column", alignItems: "center" } },
+            h("div", { style: { position: "relative", width: 96, height: 96, display: "flex", alignItems: "center", justifyContent: "center" } },
+              h("div", { style: { position: "absolute", left: "50%", top: "50%", width: 260, height: 260, margin: "-130px 0 0 -130px", borderRadius: "50%", background: "conic-gradient(from 0deg, rgba(94,217,188,.55), rgba(155,221,240,.5), rgba(242,197,114,.4), rgba(0,126,101,.45), rgba(94,217,188,.55))", filter: "blur(46px)", animation: "tqOrb 2.7s cubic-bezier(.3,.6,.3,1) forwards" } }),
+              ...pts.map(([x, y, sz, d], i) => h("span", { key: i, style: { position: "absolute", left: "50%", top: "50%", width: sz, height: sz, marginLeft: x - sz / 2, marginTop: y - sz / 2, background: grads[i % 3], clipPath: star, opacity: 0, animation: `tqTwinkle 1.1s ease-in-out ${d}ms both` } })),
+              h("div", { style: { position: "relative", width: 72, height: 72, borderRadius: 22, background: "#FFFFFF", boxShadow: "0 10px 30px rgba(0,126,101,.18), inset 0 0 0 1px rgba(0,126,101,.12)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", animation: "tqCore .9s cubic-bezier(.3,1.4,.5,1) both" } },
+                h("div", { style: { position: "absolute", inset: -40, background: "conic-gradient(from 0deg, transparent 0 70%, rgba(94,217,188,.55) 85%, transparent)", animation: "tqSpin 1.6s linear infinite" } }),
+                h("div", { style: { position: "absolute", inset: 2, borderRadius: 20, background: "#FFFFFF" } }),
+                h("i", { className: "hgi-stroke hgi-sparkles", "aria-hidden": true, style: { position: "relative", fontSize: 32, color: "#007E65" } }))),
+            h("p", { style: { margin: "30px 0 0", fontSize: 16, fontWeight: 600, letterSpacing: "-0.01em", backgroundImage: "linear-gradient(90deg,#16211E 0%,#16211E 38%,#2BB3A3 50%,#16211E 62%,#16211E 100%)", backgroundSize: "200% 100%", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", animation: "tqTextIn 2.7s ease-out both, tqSheen 1.8s linear infinite" } }, "Setting up your interview"),
+            h("p", { style: { margin: "6px 0 0", fontSize: 13, color: "#60716B", animation: "tqTextIn 2.7s ease-out .12s both" } }, "Preparing your interview")));
+      })(),
+      qCount: N, minutes: Math.round(total / 60),
+      isWelcome: s.phase === "welcome" && s.messages.length === 0,
+      isDone, notDone: !isDone, showDoneScreen: isDone && !this.props.onSubmitted, submitLabel: this.props.sample ? "Submit Sample Test" : "Submit Test", isSample: !!this.props.sample, notSample: !this.props.sample,
+      chatGuide: {
+        facts: [["hgi-bubble-chat", "Format", "A typed conversation with an AI interviewer"], ["hgi-clock-01", "Length", "A few short questions, about 5 minutes"], ["hgi-shield-01", "Results", "Not scored or shared with anyone"]].map((f, i) => ({ icon: f[0], t: f[1], d: f[2], bt: i ? "1px solid #EDEFEE" : "none" })),
+        steps: [["Read the question", "The AI interviewer asks one question at a time."], ["Type your answer", "Write in your own words. Press Enter to send."], ["Continue the conversation", "The AI may ask a follow-up based on your answer."]].map((p, i, a) => ({ n: i + 1, t: p[0], d: p[1], pb: i < a.length - 1 ? "16px" : "0", line: i < a.length - 1 ? "#E3E6E5" : "transparent" })),
+        tips: [["hgi-checkmark-circle-02", "Use this sample to get familiar with the chat before your real test."], ["hgi-sent", "You can submit the sample test at any time."]].map(x => ({ icon: x[0], t: x[1] }))
+      }, showPanel: s.narrow ? s.drawerOpen : !s.expanded, panelCollapsed: !s.narrow && s.expanded,
+      asidePos: s.narrow ? "absolute" : "relative", asideZ: s.narrow ? 60 : 1, asideFlex: s.narrow ? "none" : "0 1 386px", asideW: s.narrow ? "min(366px, 88%)" : "auto", asideShadow: s.narrow ? "0 20px 50px rgba(20,33,30,.18)" : "none",
+      drawerScrim: s.narrow && s.drawerOpen, closeDrawer: () => this.setState({ drawerOpen: false }), openDrawer: () => this.setState({ drawerOpen: true }),
+      showRefBtn: s.narrow && !s.drawerOpen, showMiniTimer: s.narrow && !s.drawerOpen && s.phase !== "done",
+      footPanel: !isDone && !s.narrow && !s.expanded, footRail: !isDone && !s.narrow && s.expanded, footRight: isDone || s.narrow || s.expanded,
+      showRailTimer: !s.narrow && s.expanded && s.phase !== "done",
+      offline: s.offline,
+      timeAnnounce: s.phase !== "chat" ? "" : rem <= 60 ? "Less than 1 minute left" : rem <= 300 ? "Less than 5 minutes left" : "",
+      headerAvatar: avatar("hdr", 40, busy ? 1.1 : 14),
+      welcomeAvatar: avatar("welcome", 60, 12),
+      statusText: (() => { const st = s.phase === "welcome" ? "Not started · Waiting for you to begin" : s.submitting != null ? "Submitting your interview…" : this.pending ? "Sent. You can undo for a few seconds" : s.thinking ? `${tSteps[tIdx]}…` : busy ? "Responding…" : s.answered >= N ? "Interview complete" : "Waiting for your reply"; return st; })(),
+      qStripShow: false && s.phase !== "welcome" && s.phase !== "done" && s.messages.length > 0, qStripLabel: `Question ${Math.min(N, Math.max(1, s.qIndex))} of ${N}`, qStripSub: `${s.answered} answered`, qStripDone: s.answered,
+      showProgress: false,
+      progressLabel: "",
+      segs: QUESTIONS.map((_, i) => ({ bg: i < s.answered ? ACCENT_VAR : i === s.answered && s.qIndex > i ? "#9FD9C4" : "#E3EAE7" })),
+      timeLabel: mmss(el), timerAria: `Interview running for ${mmss(el)}`,
+      timerTip: s.phase === "welcome" ? "The timer starts when you begin. It pauses while the AI is responding." : paused ? "Paused while the AI responds, so waiting never costs you time." : "Time spent in the interview so far. It pauses while the AI responds. There's no time limit, so take the time you need.",
+      submitTip: s.phase !== "chat" ? "Available once the interview starts." : s.answered >= N ? "Send your answers to the hiring team. You'll be asked to confirm first." : "Ends the interview early and sends what you've answered so far. You'll be asked to confirm first.",
+      handTransform: `rotate(${(frac * 360).toFixed(2)}deg)`,
+      a11yOpen: s.open === "a11y", howOpen: s.open === "how",
+      toggleA11y: () => this.setState((p) => ({ open: p.open === "a11y" ? null : "a11y", tip: null })),
+      toggleHow: () => this.setState((p) => ({ open: p.open === "how" ? null : "how", tip: null })),
+      closePopover: () => this.setState({ open: null }),
+      onPanelKey: this.onPanelKey,
+      a11yBtn: this.a11yBtn, a11yPanel: this.a11yPanel, howBtn: this.howBtn, howPanel: this.howPanel, confirmPanel: this.confirmPanel, msgRef: this.msgRef, taRef: this.taRef,
+      fontSteps: FONT_STEPS.map((f, i) => ({ ...f, active: s.fontStep === i, bg: s.fontStep === i ? ACCENT_VAR : "#FFFFFF", color: s.fontStep === i ? "#FFFFFF" : "var(--tq-s,#4A5852)", divider: i < FONT_STEPS.length - 1 ? "1px solid #E3E6E5" : "none", onClick: () => this.setState({ fontStep: i }) })),
+      highContrast: s.highContrast, reduceMotion: s.reduceMotion,
+      contrastTrack: s.highContrast ? ACCENT_VAR : "#B9BFBC", contrastKnob: knob(s.highContrast),
+      motionTrack: s.reduceMotion ? ACCENT_VAR : "#B9BFBC", motionKnob: knob(s.reduceMotion),
+      toggleContrast: () => this.setState((p) => ({ highContrast: !p.highContrast })),
+      toggleMotion: () => this.setState((p) => ({ reduceMotion: !p.reduceMotion })),
+      toggleExpand: () => this.setState((p) => (p.narrow ? { drawerOpen: !p.drawerOpen } : { expanded: !p.expanded })),
+      expandLabel: s.narrow ? "Close reference material" : s.expanded ? "Show reference panel" : "Collapse reference panel",
+      expandTipText: s.narrow ? "Close reference" : "Collapse reference",
+      asideBtn: this.asideBtn,
+      lowTime: s.phase === "chat" && rem <= 60 && s.answered < N,
+      showJump: !!s.showJump && s.phase === "chat", onMsgScroll: this.onMsgScroll,
+      jumpLatest: () => { this.stick = true; const el = this.msgRef.current; if (el) el.scrollTo({ top: el.scrollHeight, behavior: s.reduceMotion ? "auto" : "smooth" }); this.setState({ showJump: false }); },
+      announce: s.announce || "",
+      expandTip: s.expanded ? "Bring back the reference panel" : "Hide the reference panel to give the chat more room",
+      chip: { ready: (e) => this.sparkleStart(e), scoring: () => this.chip("scoring"), revisit: () => this.chip("revisit") },
+      draft: s.draft,
+      onDraft: (e) => { const ta = e.target; ta.style.height = "auto"; ta.style.height = `${Math.min(Math.max(ta.scrollHeight, 36), 156)}px`; this.setState({ draft: ta.value }); },
+      onKey: (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); this.send(); } },
+      onFocus: () => this.setState({ focused: true }), onBlur: () => this.setState({ focused: false }),
+      send: () => this.send(),
+      inputLocked: s.answered >= N && !busy && s.phase === "chat", bottomComposer: s.answered < N && !(s.phase === "welcome" && s.messages.length === 0), inputOpen: !(s.answered >= N && !busy),
+      frameBg: s.focused ? "linear-gradient(90deg, #5ED9BC, #7FD3E6, #F2C572, #2BB3A3, #5ED9BC)" : "#E3E3E3",
+      frameSize: s.focused ? "300% 100%" : "100% 100%",
+      frameAnim: s.focused ? "tqHalo 3s ease infinite" : "none",
+      cardBorder: s.focused ? "#A8DCC9" : "var(--tq-b,#E3E6E5)",
+      cardShadow: s.focused ? "0 0 0 4px rgba(94,217,188,.12), 0 10px 30px rgba(0,126,101,.10)" : "0 4px 18px rgba(0,0,0,.05)",
+      wordLabel: words ? `${words} word${words === 1 ? "" : "s"}` : "",
+      cannotSend: showStop ? false : (!canSend || s.offline),
+      showStop, showSendIcon: !showStop,
+      sendAria: showStop ? (this.pending ? "Stop sending" : "Stop response") : "Send answer",
+      sendOrStop: () => (showStop ? this.stopGen() : this.send()), sendBg: showStop ? "#16211E" : canSend ? ACCENT_VAR : "#EDEDED", sendIcon: canSend ? "#FFFFFF" : "#9A9A9A", sendCursor: canSend || showStop ? "pointer" : "default",
+      submitBg: s.answered >= N ? ACCENT_VAR : "#FFFFFF", submitFg: s.answered >= N ? "#FFFFFF" : "var(--tq-p,#16211E)", submitBorder: s.answered >= N ? "1px solid transparent" : "1px solid #E3E6E5",
+      submitDisabled: s.phase !== "chat" || s.submitting != null, submitOpacity: s.phase === "chat" ? 1 : 0.5,
+      submitTitle: s.phase === "chat" ? "" : "Start the interview first",
+      openConfirm: () => { if (s.phase === "chat" && this.props.sample) { this.end("submitted"); return; } if (s.phase === "chat") { this.lastFocus = document.activeElement; this.setState({ confirm: true, open: null, tip: null }); } },
+      closeConfirm: () => this.setState({ confirm: false }),
+      sp: TQ_SP({ isWarn: unanswered > 0, stats: [], time: TQ_MMSS(this.total() - el), note: "Submitting now ends the test." }),
+      confirmSubmit: () => this.end("submitted"),
+      stop: (e) => e.stopPropagation(),
+      confirmOpen: s.confirm,
+      confirmBody: "After submitting, you can’t return to the chat or change your replies.",
+      confirmWarn: warn, confirmWarnTitle: this._cw.warnTitle,
+      confirmReplies: String(this._cw.replies), confirmUsed: this._cw.used,
+      keepLabel: unanswered > 0 ? "Continue interview" : "Cancel",
+      doneByTime: s.endReason === "time", doneBySubmit: s.endReason !== "time",
+      doneIconBg: s.endReason === "time" ? "#FFF8EB" : "#EFFDF6", doneIconColor: s.endReason === "time" ? "#B7791F" : ACCENT_VAR,
+      doneTitle: s.endReason === "time" ? "Time's up. Interview submitted" : "Interview submitted",
+      doneBody: s.endReason === "time" ? "Time ran out, so your answers were submitted automatically. The hiring team will contact you by email." : `Thanks, ${CANDIDATE.split(" ")[0]}. The hiring team will review your answers and contact you by email.`,
+      refId: s.refId || "—",
+      copyLabel: s.copied ? "Copied" : "Copy", copyIcon: s.copied ? "hgi-tick-02" : "hgi-copy-01",
+      copyRef: () => { try { navigator.clipboard && navigator.clipboard.writeText(s.refId || ""); } catch (e) {} this.setState({ copied: true }); this.later(() => this.setState({ copied: false }), 2000); },
+      doneHeading: this.doneHeading,
+      ratingOpts: RATING_LABELS.map((l, i) => ({ n: i + 1, aria: `${i + 1} of 5, ${l}`, active: s.rating === i + 1, bg: s.rating === i + 1 ? ACCENT_VAR : "#FFFFFF", color: s.rating === i + 1 ? "#FFFFFF" : "var(--tq-p,#16211E)", border: s.rating === i + 1 ? "var(--tq-accent,#007E65)" : "var(--tq-b,#E3E6E5)", onClick: () => this.setState({ rating: i + 1 }) })),
+      fbRated: s.rating != null, fbOpen: !s.fbSent, fbSent: s.fbSent, fbText: s.fbText,
+      onFbText: (e) => this.setState({ fbText: e.target.value }),
+      sendFeedback: () => this.setState({ fbSent: true }),
+      answeredLabel: `${s.answered}`, usedLabel: mmss(el), submittedAt: s.endedAt ? clock(s.endedAt) : "—",
+      restart: () => { this.clearTimers(); this.pending = null; this.flow = null; this.stick = true; this.setState({ ...this.seed("welcome"), fontStep: s.fontStep, highContrast: s.highContrast, reduceMotion: s.reduceMotion }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,833 @@
+/* Interactive Figma-style canvas hero section */
+
+.canvas-hero {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #292929;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.canvas-hero.has-custom-cursor,
+.canvas-hero.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* ---------------- Shimmer Dot Grid ---------------- */
+
+.canvas-dot-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(214, 214, 214, 0.55) 0.75px, transparent 1.35px);
+  background-size: 16px 16px;
+}
+
+.canvas-dot-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background-image: radial-gradient(rgba(155, 165, 180, 0.85) 1.05px, transparent 1.55px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(
+    circle 210px at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 210px at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    transparent 100%
+  );
+}
+
+.canvas-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0) 0%, #ffffff 84%);
+}
+
+/* ---------------- Multiplayer Cursors ---------------- */
+
+.mp-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mp-cursor-arrow {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.mp-cursor-pill {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.mp-cursor-leia {
+  top: 50%;
+  left: 50%;
+  z-index: 15;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-pill-leia {
+  background-color: #9747ff;
+}
+
+.mp-cursor-guest {
+  z-index: 35;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.mp-cursor-guest.is-visible {
+  opacity: 1;
+}
+
+.mp-pill-guest {
+  background-color: #667799;
+}
+
+/* ---------------- Stage Layout ---------------- */
+
+.canvas-hero-inner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1360px;
+  padding: 3.5rem 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.75rem;
+}
+
+.canvas-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.canvas-row-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3rem, 9.5vw, 9rem);
+}
+
+.canvas-row-mid {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.75rem);
+}
+
+.canvas-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3rem, 10vw, 9rem);
+}
+
+/* ---------------- Draggable & Floating Motion ---------------- */
+
+.canvas-draggable {
+  display: inline-flex;
+  touch-action: none;
+  will-change: transform;
+  position: relative;
+  cursor: grab;
+  transition: filter 0.18s ease;
+}
+
+.canvas-draggable.is-dragging {
+  z-index: 25;
+  cursor: grabbing;
+  filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.14));
+}
+
+.canvas-enter {
+  opacity: 0;
+  animation-name: canvas-slide-up;
+  animation-fill-mode: forwards;
+}
+
+.canvas-enter-type {
+  animation-duration: 0.55s;
+  animation-delay: 0.1s;
+  animation-timing-function: cubic-bezier(0.12, 0.23, 0.5, 1);
+  margin-top: 8px;
+}
+
+.canvas-enter-avatar {
+  animation-duration: 0.55s;
+  animation-delay: 0.125s;
+  animation-timing-function: cubic-bezier(0.12, 0.23, 0.5, 1);
+}
+
+.canvas-enter-color {
+  animation-duration: 0.55s;
+  animation-delay: 0.15s;
+  animation-timing-function: cubic-bezier(0.12, 0.23, 0.5, 1);
+  margin-top: -10px;
+}
+
+.canvas-enter-frame-left {
+  animation-duration: 1.2s;
+  animation-delay: 0.2s;
+  animation-timing-function: cubic-bezier(0.35, 0, 0, 1);
+  align-self: flex-start;
+  margin-top: -120px;
+  margin-right: 1rem;
+}
+
+.canvas-enter-text {
+  animation-duration: 1.2s;
+  animation-delay: 0.2s;
+  animation-timing-function: cubic-bezier(0.35, 0, 0, 1);
+}
+
+.canvas-enter-frame-right {
+  animation-duration: 1.3s;
+  animation-delay: 0.3s;
+  animation-timing-function: cubic-bezier(0.35, 0, 0, 1);
+  align-self: flex-end;
+  margin-bottom: -12px;
+  margin-left: 1rem;
+}
+
+.canvas-enter-bottom {
+  animation-duration: 1.2s;
+  animation-delay: 0.45s;
+  animation-timing-function: cubic-bezier(0.35, 0, 0, 1);
+}
+
+@keyframes canvas-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.canvas-float {
+  animation-name: canvas-bob;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+
+.canvas-float-type {
+  animation-duration: 2.2s;
+  animation-delay: 0.2s;
+}
+
+.canvas-float-avatar {
+  animation-duration: 2.4s;
+  animation-delay: 0.45s;
+}
+
+.canvas-float-color {
+  animation-duration: 2.1s;
+  animation-delay: 0.3s;
+}
+
+.canvas-float-frame {
+  animation-name: canvas-bob-lg;
+  animation-duration: 2.6s;
+  animation-delay: 0.1s;
+}
+
+.canvas-float-frame-alt {
+  animation-name: canvas-bob-lg;
+  animation-duration: 2.5s;
+  animation-delay: 0.55s;
+}
+
+.canvas-float-rating {
+  animation-duration: 2.3s;
+  animation-delay: 0.15s;
+}
+
+.canvas-float-cta {
+  animation-duration: 2.2s;
+  animation-delay: 0.35s;
+}
+
+@keyframes canvas-bob {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes canvas-bob-lg {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* ---------------- Component Badges ---------------- */
+
+.canvas-widget-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.canvas-comp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 11px;
+  letter-spacing: 0;
+  color: #7a2ed6;
+}
+
+.canvas-comp-glyph {
+  width: 9px;
+  height: 9px;
+  display: grid;
+  grid-template-columns: repeat(2, 3.5px);
+  grid-template-rows: repeat(2, 3.5px);
+  gap: 1.5px;
+  transform: rotate(-45deg);
+}
+
+.canvas-comp-glyph span {
+  display: block;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 0.5px;
+}
+
+/* ---------------- Typography Widget ---------------- */
+
+.typo-cards {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.typo-card {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  background: #ffffff;
+  color: #092651;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease,
+    background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(9, 38, 81, 0.04);
+}
+
+.typo-card:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.typo-card.is-active {
+  border-color: #104593;
+  background: #f6fbfd;
+  box-shadow: 0 4px 12px rgba(16, 69, 147, 0.12);
+}
+
+.typo-sans {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+.typo-serif {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 400;
+}
+
+/* ---------------- Avatar Group Widget ---------------- */
+
+.avatar-group-stack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  overflow: hidden;
+  padding: 0;
+  margin-left: -10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.avatar-circle:first-child {
+  margin-left: 0;
+}
+
+.avatar-circle:hover {
+  transform: translateY(-3px) scale(1.08);
+  z-index: 12 !important;
+}
+
+.avatar-circle.is-active {
+  transform: translateY(-4px) scale(1.12);
+  box-shadow: 0 6px 14px rgba(122, 46, 214, 0.24);
+  border-color: #7a2ed6;
+}
+
+.avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.avatar-plus {
+  border: 1.5px solid #092651;
+  background: #ffffff;
+  color: #092651;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.avatar-plus:hover {
+  background: #f6fbfd;
+}
+
+/* ---------------- Color Palette Widget ---------------- */
+
+.color-card {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.color-swatches {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
+}
+
+.color-swatch:hover {
+  filter: brightness(1.06);
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+/* ---------------- Figma Frames (Frame 12 / Frame 18 / Rating) ---------------- */
+
+.figma-frame-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.figma-frame-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 11px;
+  color: rgba(12, 140, 233, 0);
+  transition: color 0.18s ease;
+}
+
+.figma-frame-box.is-selected .figma-frame-label,
+.figma-frame-box:hover .figma-frame-label {
+  color: #0c8ce9;
+}
+
+.figma-frame-surface {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(12, 140, 233, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.18s ease;
+}
+
+.figma-frame-box.is-selected .figma-frame-surface {
+  border-color: #0c8ce9;
+}
+
+.figma-frame-box:not(.is-selected):hover .figma-frame-surface {
+  border-color: rgba(12, 140, 233, 0.45);
+}
+
+.sel-handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border: 1px solid #0c8ce9;
+  pointer-events: none;
+}
+
+.sel-tl {
+  top: -3.5px;
+  left: -3.5px;
+}
+
+.sel-tr {
+  top: -3.5px;
+  right: -3.5px;
+}
+
+.sel-bl {
+  bottom: -3.5px;
+  left: -3.5px;
+}
+
+.sel-br {
+  bottom: -3.5px;
+  right: -3.5px;
+}
+
+/* ---------------- Rating Widget ---------------- */
+
+.rating-surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #0c8ce9;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.rating-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rating-star:hover {
+  transform: scale(1.22);
+}
+
+/* ---------------- Case Studies Yellow Button ---------------- */
+
+.canvas-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 26px;
+  border-radius: 8px;
+  border: 1px solid #cc9200;
+  background-color: #ffb703;
+  color: #292929;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(204, 146, 0, 0.18);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.canvas-cta-btn.is-hovered,
+.canvas-cta-btn:hover {
+  filter: brightness(1.06) saturate(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(204, 146, 0, 0.28);
+}
+
+.canvas-cta-btn:active {
+  transform: scale(0.97);
+}
+
+.canvas-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------------- Center Typography ---------------- */
+
+.canvas-text-block {
+  max-width: 960px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.canvas-greeting {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #292929;
+  transition: font-family 0.2s ease;
+}
+
+.canvas-headline {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.7rem, 2.95vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: #292929;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+.canvas-subcopy {
+  margin: 4px 0 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #666666;
+  max-width: 48ch;
+  text-wrap: balance;
+}
+
+.canvas-greeting.is-serif,
+.canvas-headline.is-serif,
+.canvas-subcopy.is-serif {
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+/* ---------------- Location & Availability Footer ---------------- */
+
+.canvas-self-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.canvas-location {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #292929;
+}
+
+.canvas-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #40b56f;
+}
+
+.canvas-pulse-wrap {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #40b56f;
+  position: relative;
+  z-index: 2;
+}
+
+.canvas-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #40b56f;
+  animation: availability-pulse 2.2s ease-out infinite;
+}
+
+@keyframes availability-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.canvas-scroll-arrow {
+  margin-top: 10px;
+  color: #cccccc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: arrow-bob 1.2s ease-in-out infinite alternate;
+  transition: color 0.2s ease;
+}
+
+.canvas-scroll-arrow:hover {
+  color: #292929;
+}
+
+@keyframes arrow-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 1024px) {
+  .canvas-row-top,
+  .canvas-row-bottom {
+    gap: 3.5rem;
+  }
+
+  .canvas-desktop-only {
+    display: none;
+  }
+
+  .mp-cursor-leia {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .canvas-hero {
+    min-height: calc(100svh - 64px);
+  }
+
+  .canvas-hero-inner {
+    padding: 2.5rem 1.25rem 2rem;
+    gap: 2rem;
+  }
+
+  .canvas-stage {
+    gap: 28px;
+  }
+
+  .canvas-row-top {
+    flex-wrap: wrap;
+    gap: 1.75rem 2.25rem;
+  }
+
+  .canvas-row-bottom {
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .canvas-greeting {
+    font-size: 20px;
+  }
+
+  .canvas-headline {
+    font-size: 26px;
+    line-height: 1.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-enter,
+  .canvas-float,
+  .canvas-pulse-ring,
+  .canvas-scroll-arrow {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
