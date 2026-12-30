@@ -28,9 +28,11 @@ export default function AboutSection() {
             <aside className="about-card" aria-label="Designer profile card">
               <div className="about-card-head">
                 <div className="about-card-id">
-                  <span className="about-card-mono" aria-hidden="true">
-                    {siteMeta.monogram}
-                  </span>
+                  <img
+                    src={asset('/aryan-avatar.jpg')}
+                    alt={siteMeta.brand}
+                    className="about-card-avatar"
+                  />
                   <div>
                     <strong className="about-card-name">{siteMeta.brand}</strong>
                     <span className="about-card-role">Product Designer</span>

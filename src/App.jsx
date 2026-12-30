@@ -126,12 +126,10 @@ export default function App() {
       ) : isZidio ? (
         <ZidioCaseStudy
           onClose={handleCloseProject}
-          onOpenNext={() => handleOpenById('csk-fansite')}
         />
       ) : isCsk ? (
         <CskCaseStudy
           onClose={handleCloseProject}
-          onOpenNext={() => handleOpenById('tunnelquiz')}
         />
       ) : (
         <ProjectModal

@@ -6,7 +6,7 @@ import './ToolkitDialSection.css'
  * Official brand SVG marks stored locally under public/icons/ so every icon
  * renders crisply with zero external network requests.
  */
-function ToolIcon({ id, size = 18 }) {
+export function ToolIcon({ id, size = 18 }) {
   const s = { width: size, height: size, objectFit: 'contain', display: 'block' }
   switch (id) {
     case 'figma':
@@ -167,11 +167,13 @@ export default function ToolkitDialSection() {
   const [revealedCount, setRevealedCount] = useState(0)
   const [activeIndex, setActiveIndex] = useState(-1)
   const [lockedIndex, setLockedIndex] = useState(-1)
+  const [mobileIndex, setMobileIndex] = useState(0)
   const [reducedMotion, setReducedMotion] = useState(false)
 
   const total = TOOLS.length
   const shownIndex = activeIndex >= 0 ? activeIndex : lockedIndex
   const activeTool = shownIndex >= 0 ? TOOLS[shownIndex] : null
+  const mobileTool = TOOLS[mobileIndex] || TOOLS[0]
 
   const ticks = useMemo(() => {
     const arr = []
@@ -318,6 +320,9 @@ export default function ToolkitDialSection() {
           <span className="tk-header-aside">
             {formattedCount} / {formattedTotal} tools · Hover or tap to inspect
           </span>
+          <span className="tk-header-aside-mobile">
+            {formattedTotal} tools · Design → AI → Code
+          </span>
         </div>
 
         <div ref={stageRef} className="tk-stage">
@@ -458,23 +463,48 @@ export default function ToolkitDialSection() {
             })}
           </div>
 
-          {/* Mobile compact selectable grid */}
-          <div className="tk-mobile-grid" role="group" aria-label="Select a tool to inspect">
-            {TOOLS.map((tool, i) => {
-              const isActive = shownIndex === i
-              return (
-                <button
-                  key={tool.id}
-                  type="button"
-                  className={`tk-mobile-btn ${isActive ? 'is-active' : ''}`}
-                  aria-pressed={lockedIndex === i}
-                  onClick={() => setLockedIndex((prev) => (prev === i ? -1 : i))}
-                >
-                  <ToolIcon id={tool.id} size={19} />
-                  <span>{tool.name}</span>
-                </button>
-              )
-            })}
+          {/* Mobile interactive tool dock + spotlight card */}
+          <div className="tk-mobile-showcase">
+            <div className="tk-mobile-dock" role="tablist" aria-label="Select a tool to inspect">
+              {TOOLS.map((tool, i) => {
+                const isSelected = mobileIndex === i
+                return (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`tk-dock-tile ${isSelected ? 'is-active' : ''}`}
+                    onClick={() => setMobileIndex(i)}
+                  >
+                    <span className="tk-dock-icon" aria-hidden="true">
+                      <ToolIcon id={tool.id} size={20} />
+                    </span>
+                    <span className="tk-dock-label">{tool.name}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="tk-spotlight" role="tabpanel" aria-live="polite">
+              <div className="tk-spot-head">
+                <span className="tk-spot-icon" aria-hidden="true">
+                  <ToolIcon id={mobileTool.id} size={22} />
+                </span>
+                <div className="tk-spot-title-wrap">
+                  <strong className="tk-spot-name">{mobileTool.name}</strong>
+                  <span className="tk-spot-cat">{mobileTool.category}</span>
+                </div>
+                <span className="tk-spot-count">
+                  {String(mobileIndex + 1).padStart(2, '0')} / {formattedTotal}
+                </span>
+              </div>
+              <p className="tk-spot-desc">{mobileTool.description}</p>
+              <div className="tk-spot-foot">
+                <span className="tk-spot-meta">{mobileTool.meta}</span>
+                <span className="tk-spot-hint">Tap any icon above</span>
+              </div>
+            </div>
           </div>
         </div>
 

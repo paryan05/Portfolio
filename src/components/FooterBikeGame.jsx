@@ -779,17 +779,13 @@ export default function FooterBikeGame() {
       <div className="chf-ride-hud">
         <div className="chf-ride-hint">
           {uiMode === 'idle' && (
-            <>
-              <kbd>SPACE</kbd>
-              <span>to ride</span>
-            </>
+            <span className="chf-play-pill">Click to play game</span>
           )}
           {uiMode === 'over' && (
-            <>
+            <span className="chf-play-pill is-over">
               <span className="chf-ride-over">Game over</span>
-              <kbd>SPACE</kbd>
-              <span>to retry</span>
-            </>
+              <span>· Click to retry</span>
+            </span>
           )}
         </div>
 

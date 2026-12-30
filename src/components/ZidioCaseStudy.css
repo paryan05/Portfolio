@@ -1005,24 +1005,73 @@
     line-height: 1.56;
   }
 
+  /* Horizontal snap-scrolling card strips on mobile to cut vertical bloat */
   .zd-rule-grid,
-  .zd-audience-row {
-    gap: 1.35rem;
-  }
-
-  .zd-audience-row {
-    margin-top: 1.85rem;
-    padding-top: 1.5rem;
-  }
-
+  .zd-comp-row-2,
+  .zd-comp-row-3,
+  .zd-pair-grid,
   .zd-flow-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1rem;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: none;
+    padding: 0.15rem 0 0.5rem;
+  }
+
+  .zd-rule-grid::-webkit-scrollbar,
+  .zd-comp-row-2::-webkit-scrollbar,
+  .zd-comp-row-3::-webkit-scrollbar,
+  .zd-pair-grid::-webkit-scrollbar,
+  .zd-flow-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zd-rule-item {
+    flex: 0 0 82%;
+    max-width: 295px;
+    scroll-snap-align: start;
+    padding: 1rem;
+    border: 1px solid var(--zd-rule);
+    border-radius: 14px;
+    background: #ffffff;
+  }
+
+  .zd-flow-list > * {
+    flex: 0 0 70%;
+    max-width: 250px;
+    scroll-snap-align: start;
+    padding: 0.9rem;
+    border: 1px solid var(--zd-rule);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  .zd-comp-row-2 > *,
+  .zd-comp-row-3 > * {
+    flex: 0 0 80%;
+    max-width: 290px;
+    scroll-snap-align: start;
+  }
+
+  .zd-pair-grid > * {
+    flex: 0 0 88%;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+
+  .zd-audience-row {
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
   }
 
   .zd-swatches {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
   .zd-comp-img,

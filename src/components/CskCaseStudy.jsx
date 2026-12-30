@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Maximize2 } from 'lucide-react'
+import { ArrowLeft, Check, Maximize2 } from 'lucide-react'
 import './TunnelQuizCaseStudy.css'
 import './CskCaseStudy.css'
 import './CaseStudyShared.css'
@@ -158,7 +158,7 @@ const AUDIT_ITEMS = [
   },
 ]
 
-export default function CskCaseStudy({ onClose, onOpenNext }) {
+export default function CskCaseStudy({ onClose }) {
   const scrollRef = useRef(null)
   const [progress, setProgress] = useState(0)
   const [activeSection, setActiveSection] = useState('csk-overview')
@@ -894,19 +894,6 @@ export default function CskCaseStudy({ onClose, onOpenNext }) {
                   </article>
                 ))}
               </div>
-
-              <footer className="csk-footer">
-                <button type="button" className="csk-footer-link" onClick={onClose}>
-                  <ArrowLeft size={16} aria-hidden="true" />
-                  <span>Back to portfolio</span>
-                </button>
-                {onOpenNext && (
-                  <button type="button" className="csk-footer-link is-next" onClick={onOpenNext}>
-                    <span>Next: TunnelQuiz</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </button>
-                )}
-              </footer>
             </section>
           </div>
         </div>

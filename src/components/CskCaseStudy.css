@@ -1064,14 +1064,60 @@
     font-size: 1.45rem;
   }
 
+  /* Horizontal snap-scrolling card strips on mobile to cut vertical bloat */
   .csk-rule-grid,
-  .csk-ia-grid {
-    gap: 1.25rem;
+  .csk-ia-grid,
+  .csk-motif-grid,
+  .csk-pair-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: none;
+    padding: 0.15rem 0 0.5rem;
+  }
+
+  .csk-rule-grid::-webkit-scrollbar,
+  .csk-ia-grid::-webkit-scrollbar,
+  .csk-motif-grid::-webkit-scrollbar,
+  .csk-pair-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .csk-rule-item {
+    flex: 0 0 82%;
+    max-width: 295px;
+    scroll-snap-align: start;
+    padding: 1rem;
+    border: 1px solid var(--csk-rule);
+    border-radius: 14px;
+    background: #ffffff;
+  }
+
+  .csk-ia-grid > * {
+    flex: 0 0 74%;
+    max-width: 265px;
+    scroll-snap-align: start;
+  }
+
+  .csk-motif-grid > * {
+    flex: 0 0 80%;
+    max-width: 290px;
+    scroll-snap-align: start;
+  }
+
+  .csk-pair-grid > * {
+    flex: 0 0 88%;
+    max-width: 320px;
+    scroll-snap-align: start;
   }
 
   .csk-swatches {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
   .csk-ui-block {

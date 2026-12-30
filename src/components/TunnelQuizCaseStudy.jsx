@@ -6,6 +6,7 @@ import RedesignProcessGraphic from './RedesignProcessGraphic'
 import HeroCollage from './HeroCollage'
 import MobileFlowExplorer from './MobileFlowExplorer'
 import CaseStudyLightbox from './CaseStudyLightbox'
+import { ToolIcon } from './ToolkitDialSection'
 import { handleTabKeyDown } from '../utils/tabKeyboard'
 import { asset } from '../utils/asset'
 
@@ -145,11 +146,36 @@ const FLOW_LEDGER = [
 ]
 
 const TOOL_LEDGER = [
-  { tool: 'Claude Code', usage: 'Interactive flow prototypes, UI refactoring, and rapid edge-case testing in code.' },
-  { tool: 'Claude Design', usage: 'Exploring layout directions, state matrices, and responsive flows.' },
-  { tool: 'Onlook', usage: 'Direct visual tuning on running components for spacing, rhythm, and hierarchy.' },
-  { tool: 'Figma Make', usage: 'Fast flow explorations and interactive stakeholder walkthroughs.' },
-  { tool: 'PostHog + Claude', usage: 'Event tracking paired with Claude to surface funnel friction and UX insights.' },
+  {
+    icon: 'claude-code',
+    tool: 'Claude Code',
+    role: 'AI Engineering',
+    usage: 'Interactive flow prototypes, UI refactoring, and rapid edge-case testing in code.',
+  },
+  {
+    icon: 'claude-design',
+    tool: 'Claude Design',
+    role: 'AI Design',
+    usage: 'Exploring layout directions, state matrices, and responsive flows.',
+  },
+  {
+    icon: 'onlook',
+    tool: 'Onlook',
+    role: 'Visual Code',
+    usage: 'Direct visual tuning on running components for spacing, rhythm, and hierarchy.',
+  },
+  {
+    icon: 'figma-make',
+    tool: 'Figma Make',
+    role: 'AI Prototype',
+    usage: 'Fast flow explorations and interactive stakeholder walkthroughs.',
+  },
+  {
+    icon: 'posthog-claude',
+    tool: 'PostHog + Claude',
+    role: 'Analytics',
+    usage: 'Event tracking paired with Claude to surface funnel friction and UX insights.',
+  },
 ]
 
 const SECTIONS = [
@@ -267,8 +293,10 @@ export default function TunnelQuizCaseStudy({ onClose }) {
   const [analyticsId, setAnalyticsId] = useState('global')
   const [testId, setTestId] = useState('chat')
   const [dsId, setDsId] = useState('foundations')
+  const [toolIdx, setToolIdx] = useState(0)
   const [copiedHex, setCopiedHex] = useState(null)
   const [lightbox, setLightbox] = useState(null)
+  const activeTool = TOOL_LEDGER[toolIdx] || TOOL_LEDGER[0]
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -853,15 +881,66 @@ export default function TunnelQuizCaseStudy({ onClose }) {
                 </div>
 
                 <div className="ed-wrap" style={{ marginTop: '4rem' }}>
-                  <span className="mono ed-label">Tools &amp; analytics stack</span>
-                  <ul className="ed-ledger ed-ledger-tools">
-                    {TOOL_LEDGER.map((t) => (
-                      <li key={t.tool}>
-                        <strong>{t.tool}</strong>
-                        <span>{t.usage}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h2 className="ed-reflect-heading">Tools &amp; analytics stack</h2>
+                  <div className="ed-tool-showcase">
+                    <div className="ed-tool-dock" role="tablist" aria-label="Select a tool to inspect">
+                      {TOOL_LEDGER.map((t, i) => {
+                        const isSelected = toolIdx === i
+                        return (
+                          <button
+                            key={t.tool}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            className={`ed-dock-tile ${isSelected ? 'is-active' : ''}`}
+                            onClick={() => setToolIdx(i)}
+                            onMouseEnter={() => setToolIdx(i)}
+                          >
+                            <span
+                              className={`ed-dock-icon${t.icon === 'posthog-claude' ? ' is-pair' : ''}`}
+                              aria-hidden="true"
+                            >
+                              {t.icon === 'posthog-claude' ? (
+                                <>
+                                  <ToolIcon id="posthog" size={16} />
+                                  <ToolIcon id="claude-design" size={15} />
+                                </>
+                              ) : (
+                                <ToolIcon id={t.icon} size={20} />
+                              )}
+                            </span>
+                            <span className="ed-dock-label">{t.tool}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    <div className="ed-tool-spot" role="tabpanel" aria-live="polite">
+                      <div className="ed-spot-head">
+                        <span
+                          className={`ed-spot-icon${activeTool.icon === 'posthog-claude' ? ' is-pair' : ''}`}
+                          aria-hidden="true"
+                        >
+                          {activeTool.icon === 'posthog-claude' ? (
+                            <>
+                              <ToolIcon id="posthog" size={18} />
+                              <ToolIcon id="claude-design" size={17} />
+                            </>
+                          ) : (
+                            <ToolIcon id={activeTool.icon} size={22} />
+                          )}
+                        </span>
+                        <div className="ed-spot-title-wrap">
+                          <strong className="ed-spot-name">{activeTool.tool}</strong>
+                          <span className="ed-spot-cat">{activeTool.role}</span>
+                        </div>
+                        <span className="ed-spot-count">
+                          {String(toolIdx + 1).padStart(2, '0')} / {String(TOOL_LEDGER.length).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <p className="ed-spot-desc">{activeTool.usage}</p>
+                    </div>
+                  </div>
                 </div>
               </section>
 
@@ -869,31 +948,41 @@ export default function TunnelQuizCaseStudy({ onClose }) {
               <section className="ed-band ed-surface-footer ed-last">
                 <div className="ed-wrap">
                   <div className="ed-reflect">
-                    <div>
-                      <span className="mono ed-label">What I learned</span>
-                      <ul>
-                        <li>Fast AI-built MVPs save weeks early on, yet human UX critique is still what turns screens into a calm, coherent product.</li>
-                        <li>Edge cases reveal real product quality: ultra-long strings, ungraded states, and missing pass marks caught issues happy paths never showed.</li>
-                        <li>Clickable HTML prototypes sharpened feedback immediately because reviewers tested real interactions rather than static slides.</li>
+                    <div className="ed-reflect-col">
+                      <h2 className="ed-reflect-heading">What I learned</h2>
+                      <ul className="ed-reflect-list">
+                        <li>
+                          <strong>UX analysis &amp; simpler flows</strong>
+                          <p>I spent most of my time spotting friction and simplifying flows so users can finish tasks faster without confusion.</p>
+                        </li>
+                        <li>
+                          <strong>Faster design-to-code handoff</strong>
+                          <p>Moving from Figma to Claude Design, Claude Code, and Onlook cut handoff time sharply because developers got usable frontend code directly.</p>
+                        </li>
+                        <li>
+                          <strong>Designing with limited data</strong>
+                          <p>Early on there weren’t enough customers for PostHog data to decide everything, so I balanced careful assumptions with direct feedback from the hiring team — since each organization treats features differently.</p>
+                        </li>
                       </ul>
                     </div>
-                    <div>
-                      <span className="mono ed-label">What I’d measure next</span>
-                      <ul>
-                        <li>Median grading time per submission inside the inline queue versus the previous modal flow.</li>
-                        <li>Completion rate across assessment setup, question builder, and publish steps.</li>
-                        <li>Library template cloning rate after clarifying copy and plan-lock states.</li>
-                        <li>Mobile pre-test drop-off between System Check, Face Capture, and Rules.</li>
+                    <div className="ed-reflect-col">
+                      <h2 className="ed-reflect-heading">How I validated flows</h2>
+                      <ul className="ed-reflect-list">
+                        <li>
+                          <strong>Custom persona-testing skill</strong>
+                          <p>I built a Claude skill that walks through my flows from different user persona mindsets to catch confusion and edge cases early.</p>
+                        </li>
+                        <li>
+                          <strong>Direct hiring-team input</strong>
+                          <p>Regular conversations with the hiring team and company director grounded the product in their real day-to-day hiring problems.</p>
+                        </li>
+                        <li>
+                          <strong>Flexible, role-dependent decisions</strong>
+                          <p>Where PostHog traffic was still too small, I checked whether a flow should stay flexible across different organizations instead of forcing one assumption.</p>
+                        </li>
                       </ul>
                     </div>
                   </div>
-
-                  <footer className="ed-footer">
-                    <button type="button" className="ed-footer-link" onClick={onClose}>
-                      <ArrowLeft size={16} />
-                      <span>Back to portfolio</span>
-                    </button>
-                  </footer>
                 </div>
               </section>
             </div>

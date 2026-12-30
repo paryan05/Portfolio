@@ -84,7 +84,7 @@ const LEARNINGS = [
   },
 ]
 
-export default function ZidioCaseStudy({ onClose, onOpenNext }) {
+export default function ZidioCaseStudy({ onClose }) {
   const scrollRef = useRef(null)
   const [progress, setProgress] = useState(0)
   const [activeSection, setActiveSection] = useState('zd-overview')
@@ -950,19 +950,6 @@ export default function ZidioCaseStudy({ onClose, onOpenNext }) {
                   </article>
                 ))}
               </div>
-
-              <footer className="zd-footer">
-                <button type="button" className="zd-footer-link" onClick={onClose}>
-                  <ArrowLeft size={16} aria-hidden="true" />
-                  <span>Back to portfolio</span>
-                </button>
-                {onOpenNext && (
-                  <button type="button" className="zd-footer-link is-next" onClick={onOpenNext}>
-                    <span>Next: CSK Fan Site</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </button>
-                )}
-              </footer>
             </section>
           </div>
         </div>

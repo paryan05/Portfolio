@@ -399,7 +399,7 @@
     display: block;
   }
   .ds-overlay .cs-mobile-toc.ds-mobile-toc {
-    display: flex;
+    display: none;
   }
   .ds-overlay .ds-hero-top {
     display: none;
@@ -423,7 +423,7 @@
     display: block;
   }
   .zd-cs .cs-mobile-toc.zd-mobile-toc {
-    display: flex;
+    display: none;
   }
   .zd-cs .zd-hero-top {
     display: none;
@@ -439,7 +439,7 @@
     display: block;
   }
   .csk-cs .cs-mobile-toc.csk-mobile-toc {
-    display: flex;
+    display: none;
   }
   .csk-cs .csk-hero-top {
     display: none;

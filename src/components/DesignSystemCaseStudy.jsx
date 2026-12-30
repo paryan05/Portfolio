@@ -470,13 +470,6 @@ export default function DesignSystemCaseStudy({
                   )}
                 </div>
               </div>
-
-              <footer className="inf-footer">
-                <button type="button" className="ed-footer-link" onClick={onClose}>
-                  <ArrowLeft size={16} />
-                  <span>Back to portfolio</span>
-                </button>
-              </footer>
             </section>
               </div>
             </div>

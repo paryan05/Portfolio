@@ -17,7 +17,8 @@ export default function CapabilitiesSection() {
             <span className="section-eyebrow">What I do</span>
             <h2 className="section-title">Capabilities &amp; craft</h2>
           </div>
-          <span className="section-aside">Audit → Prototype → Ship</span>
+          <span className="section-aside cap-aside-desktop">Audit → Prototype → Ship</span>
+          <span className="cap-aside-mobile">Swipe to explore →</span>
         </div>
 
         <div className="capabilities-grid">

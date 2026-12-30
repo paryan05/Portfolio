@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Download, Menu, X } from 'lucide-react'
 import { siteMeta } from '../data/portfolioData'
 
 const navItems = [
@@ -58,8 +58,35 @@ export default function Header() {
     return () => window.removeEventListener('resize', updateIndicator)
   }, [activeId])
 
+  // Lock page scroll & close on Escape while mobile menu is open
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    const onResize = () => {
+      if (window.innerWidth > 720) setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [menuOpen])
+
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <>
+      <div
+        className={`mobile-nav-backdrop ${menuOpen ? 'is-open' : ''}`}
+        aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
+      />
+
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="header-pill">
         <a href="#top" className="brand-mark" onClick={() => setMenuOpen(false)}>
           <span className="brand-monogram" aria-hidden="true">
@@ -94,7 +121,10 @@ export default function Header() {
         </nav>
 
         <div className="header-right">
-          <a href="#contact" className="header-cta">
+          <a
+            href={`mailto:${siteMeta.email}?subject=Hello%20Aryan`}
+            className="header-cta"
+          >
             <span>Let&rsquo;s talk</span>
             <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
           </a>
@@ -114,28 +144,50 @@ export default function Header() {
       <nav
         className={`mobile-nav ${menuOpen ? 'is-open' : ''}`}
         aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
       >
-        {navItems.map((item) => (
+        <div className="mobile-nav-list">
+          {navItems.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`mobile-nav-link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => setMenuOpen(false)}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                <span>{item.label}</span>
+                {isActive && <span className="mobile-nav-dot" aria-hidden="true" />}
+              </a>
+            )
+          })}
+        </div>
+
+        <div className="mobile-nav-actions">
           <a
-            key={item.href}
-            href={item.href}
-            className={activeId === item.id ? 'is-active' : ''}
+            href={siteMeta.resumeUrl}
+            download={siteMeta.resumeFileName}
+            className="mobile-nav-btn is-secondary"
             onClick={() => setMenuOpen(false)}
+            tabIndex={menuOpen ? 0 : -1}
           >
-            {item.label}
+            <Download size={15} aria-hidden="true" />
+            <span>Resume</span>
           </a>
-        ))}
-        <a
-          href={siteMeta.resumeUrl}
-          download={siteMeta.resumeFileName}
-          onClick={() => setMenuOpen(false)}
-        >
-          Download resume
-        </a>
-        <a href="#contact" onClick={() => setMenuOpen(false)}>
-          Let&rsquo;s talk
-        </a>
+          <a
+            href={`mailto:${siteMeta.email}?subject=Hello%20Aryan`}
+            className="mobile-nav-btn is-primary"
+            onClick={() => setMenuOpen(false)}
+            tabIndex={menuOpen ? 0 : -1}
+          >
+            <span>Let&rsquo;s talk</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
       </nav>
     </header>
+    </>
   )
 }
