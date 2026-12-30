@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowDown, Send, Settings } from 'lucide-react'
+import { ArrowDown, Download, Mail, Send, Settings } from 'lucide-react'
+import { siteMeta } from '../data/portfolioData'
 import './Hero.css'
 
 /**
@@ -399,6 +400,7 @@ function BookOpenIcon({ color = '#292929' }) {
 export default function Hero() {
   const heroRef = useRef(null)
   const guestCursorRef = useRef(null)
+  const leiaCursorRef = useRef(null)
   const shimmerRef = useRef(null)
 
   // Interactive component states
@@ -412,16 +414,102 @@ export default function Hero() {
   const [bookHovered, setBookHovered] = useState(false)
   const [cursorVisible, setCursorVisible] = useState(false)
   const [cursorPointer, setCursorPointer] = useState(false)
-  const [leiaIndex, setLeiaIndex] = useState(0)
 
-  // Cycle Leia Organa multiplayer cursor through smooth spring waypoints
+  // Move the autonomous "Aryan P." cursor along curved cubic Bezier arcs with
+  // minimum-jerk human easing and gentle micro-drift while resting.
   useEffect(() => {
-    const current = LEIA_WAYPOINTS[leiaIndex]
-    const timer = window.setTimeout(() => {
-      setLeiaIndex((prev) => (prev + 1) % LEIA_WAYPOINTS.length)
-    }, current.pause + current.duration)
-    return () => window.clearTimeout(timer)
-  }, [leiaIndex])
+    const el = leiaCursorRef.current
+    if (!el) return undefined
+
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      const home = LEIA_WAYPOINTS[0]
+      el.style.transform = `translate3d(${home.x}px, ${home.y}px, 0)`
+      return undefined
+    }
+
+    const easeMinJerk = (t) => t * t * t * (10 - 15 * t + 6 * t * t)
+    const cubic = (p0, p1, p2, p3, t) => {
+      const u = 1 - t
+      return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3
+    }
+
+    let rafId = 0
+    let from = { x: LEIA_WAYPOINTS[0].x, y: LEIA_WAYPOINTS[0].y }
+    let idx = 1
+    let to = LEIA_WAYPOINTS[idx]
+    let phase = 'move' // 'move' | 'pause'
+    let phaseStart = performance.now()
+    let duration = to.duration
+    let pauseMs = to.pause
+    let cp1 = { x: from.x, y: from.y }
+    let cp2 = { x: to.x, y: to.y }
+    let driftPhase = 0
+
+    const buildArc = (start, end) => {
+      const dx = end.x - start.x
+      const dy = end.y - start.y
+      const dist = Math.hypot(dx, dy) || 1
+      const nx = -dy / dist
+      const ny = dx / dist
+      const curveSign = Math.random() > 0.5 ? 1 : -1
+      const bend = Math.min(130, dist * (0.18 + Math.random() * 0.14)) * curveSign
+      cp1 = {
+        x: start.x + dx * (0.28 + Math.random() * 0.08) + nx * bend,
+        y: start.y + dy * (0.28 + Math.random() * 0.08) + ny * bend,
+      }
+      cp2 = {
+        x: start.x + dx * (0.68 + Math.random() * 0.08) + nx * bend * 0.6,
+        y: start.y + dy * (0.68 + Math.random() * 0.08) + ny * bend * 0.6,
+      }
+      duration = Math.max(950, Math.min(2200, dist * 2.1 + 520)) * (0.9 + Math.random() * 0.25)
+      pauseMs = end.pause * (0.85 + Math.random() * 0.4)
+    }
+
+    buildArc(from, to)
+    el.style.transform = `translate3d(${from.x.toFixed(1)}px, ${from.y.toFixed(1)}px, 0)`
+
+    const tick = (now) => {
+      if (document.hidden) {
+        phaseStart = now
+        rafId = window.requestAnimationFrame(tick)
+        return
+      }
+
+      const elapsed = now - phaseStart
+      if (phase === 'move') {
+        const rawT = Math.min(1, elapsed / duration)
+        const t = easeMinJerk(rawT)
+        const x = cubic(from.x, cp1.x, cp2.x, to.x, t)
+        const y = cubic(from.y, cp1.y, cp2.y, to.y, t)
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
+        if (rawT >= 1) {
+          phase = 'pause'
+          phaseStart = now
+          driftPhase = Math.random() * Math.PI * 2
+        }
+      } else {
+        // Subtle 4px natural hand drift while inspecting the canvas
+        const driftT = elapsed / 1000
+        const dx = Math.sin(driftT * 1.4 + driftPhase) * 3.5
+        const dy = Math.cos(driftT * 1.1 + driftPhase) * 2.5
+        el.style.transform = `translate3d(${(to.x + dx).toFixed(1)}px, ${(to.y + dy).toFixed(1)}px, 0)`
+        if (elapsed >= pauseMs) {
+          from = { x: to.x + dx, y: to.y + dy }
+          idx = (idx + 1) % LEIA_WAYPOINTS.length
+          to = LEIA_WAYPOINTS[idx]
+          buildArc(from, to)
+          phase = 'move'
+          phaseStart = now
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    rafId = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(rafId)
+  }, [])
 
   // Track pointer for Shimmer dot grid glow + Guest custom cursor
   const handleHeroPointerMove = useCallback((e) => {
@@ -480,7 +568,6 @@ export default function Hero() {
   const ctaBg = selectedColor ?? '#FFB703'
   const ctaBorder = selectedColor ? 'rgba(0, 0, 0, 0.14)' : '#CC9200'
   const ctaText = activeColorMeta && !activeColorMeta.textDark ? '#FFFFFF' : '#292929'
-  const leiaPos = LEIA_WAYPOINTS[leiaIndex]
   const displayedRating = hoverRating || rating
 
   return (
@@ -497,14 +584,11 @@ export default function Hero() {
       <div ref={shimmerRef} className="canvas-dot-shimmer" aria-hidden="true" />
       <div className="canvas-bottom-fade" aria-hidden="true" />
 
-      {/* Autonomous Multiplayer Cursor: Leia Organa */}
+      {/* Autonomous Multiplayer Cursor: Aryan P. */}
       <div
+        ref={leiaCursorRef}
         className="mp-cursor mp-cursor-leia"
         aria-hidden="true"
-        style={{
-          transform: `translate3d(${leiaPos.x}px, ${leiaPos.y}px, 0)`,
-          transitionDuration: `${leiaPos.duration}ms`,
-        }}
       >
         <MultiplayerArrow color="#9747FF" />
         <span className="mp-cursor-pill mp-pill-leia">Aryan&nbsp;P.</span>
@@ -660,7 +744,7 @@ export default function Hero() {
                   onClick={() => setFrame12Selected((prev) => !prev)}
                   onInteractiveEnter={onInteractiveEnter}
                   onInteractiveLeave={onInteractiveLeave}
-                  ariaLabel="Frame 12 — click to toggle selection border, drag to move"
+                  ariaLabel="Frame 12: click to toggle selection border, drag to move"
                 >
                   <div className={`figma-frame-box ${frame12Selected ? 'is-selected' : ''}`}>
                     <span className="figma-frame-label">Frame 12</span>
@@ -676,13 +760,13 @@ export default function Hero() {
             {/* Center Headline */}
             <div className="canvas-enter canvas-enter-text canvas-text-block">
               <h3 className={`canvas-greeting ${fontMode === 'serif' ? 'is-serif' : ''}`}>
-                Hello, I’m Sampath, a product designer.
+                Hello, I’m Aryan Prajapati, a product designer.
               </h3>
               <h1 className={`canvas-headline ${fontMode === 'serif' ? 'is-serif' : ''}`}>
                 I design apps and websites and build working prototypes with AI.
               </h1>
               <p className={`canvas-subcopy ${fontMode === 'serif' ? 'is-serif' : ''}`}>
-                Four years of mobile apps, SaaS tools and marketing sites.
+                One year of experience across design disciplines.
               </p>
             </div>
 
@@ -696,7 +780,7 @@ export default function Hero() {
                   onClick={() => setFrame18Selected((prev) => !prev)}
                   onInteractiveEnter={onInteractiveEnter}
                   onInteractiveLeave={onInteractiveLeave}
-                  ariaLabel="Frame 18 — click to toggle selection border, drag to move"
+                  ariaLabel="Frame 18: click to toggle selection border, drag to move"
                 >
                   <div className={`figma-frame-box ${frame18Selected ? 'is-selected' : ''}`}>
                     <span className="figma-frame-label">Frame 18</span>
@@ -797,13 +881,30 @@ export default function Hero() {
 
         {/* Location & Availability Footer */}
         <div className="canvas-enter canvas-enter-bottom canvas-self-intro">
-          <p className="canvas-location">Based in Bengaluru.</p>
+          <p className="canvas-location">Based in Anand.</p>
           <div className="canvas-availability">
             <span className="canvas-pulse-wrap" aria-hidden="true">
               <span className="canvas-pulse-ring" />
               <span className="canvas-pulse-dot" />
             </span>
             <span>Open to full-time roles</span>
+          </div>
+          <div className="canvas-cta-row">
+            <a
+              href={siteMeta.resumeUrl}
+              download={siteMeta.resumeFileName}
+              className="canvas-resume-btn"
+            >
+              <Download size={14} strokeWidth={2} aria-hidden="true" />
+              <span>Download resume</span>
+            </a>
+            <a
+              href={`mailto:${siteMeta.email}?subject=Hello%20Aryan`}
+              className="canvas-email-btn"
+            >
+              <Mail size={14} strokeWidth={2} aria-hidden="true" />
+              <span>Email me</span>
+            </a>
           </div>
           <a href="#work" className="canvas-scroll-arrow" aria-label="Scroll to case studies">
             <ArrowDown size={20} strokeWidth={2} />

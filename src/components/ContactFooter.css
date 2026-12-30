@@ -1,0 +1,301 @@
+/* Minimal black editorial footer inspired by charleshonig.design */
+
+.chf-footer {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  color: #f5f5f6;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.chf-top {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 74px 84px 58px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.chf-heading {
+  margin: 0;
+  max-width: 631px;
+  min-width: 0;
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #f5f5f6;
+}
+
+.chf-word-slot {
+  display: inline-grid;
+  align-items: baseline;
+  overflow: hidden;
+  height: 1.2em;
+  vertical-align: bottom;
+}
+
+.chf-word {
+  grid-area: 1 / 1;
+  display: inline-block;
+  white-space: nowrap;
+  color: #f5f5f6;
+  animation: chf-word-in 380ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes chf-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(85%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chf-muted {
+  color: #9d9d9d;
+}
+
+.chf-right {
+  margin-top: 20px;
+  width: min(419px, 100%);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.chf-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #f5f5f6;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chf-email-btn:focus-visible,
+.chf-link:focus-visible {
+  outline: 2px solid #f5f5f6;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.chf-ride-wrap:focus-visible {
+  outline: none;
+}
+
+.chf-ride-wrap:focus-visible .chf-ride-hint kbd {
+  border-color: #f5f5f6;
+  box-shadow: 0 0 0 2px rgba(245, 245, 246, 0.32);
+}
+
+.chf-email-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: #f5f5f6;
+  opacity: 0.9;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chf-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+}
+
+.chf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5f5f6;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chf-link svg {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chf-email-btn:hover {
+    opacity: 0.8;
+  }
+  .chf-email-btn:hover .chf-email-icon {
+    transform: translateY(-1px);
+  }
+  .chf-link:hover {
+    opacity: 0.8;
+  }
+  .chf-link:hover svg {
+    transform: translate(2px, -1px);
+  }
+}
+
+/* ---------------- Bottom Interactive Bike Ride Strip ---------------- */
+
+.chf-ride-shell {
+  position: relative;
+  max-width: 1440px;
+  margin: -18px auto 0;
+  padding: 0 84px 10px;
+  overflow: hidden;
+}
+
+.chf-ride-wrap {
+  position: relative;
+  height: 116px;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chf-ride-hud {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.chf-ride-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #f5f5f6;
+}
+
+.chf-ride-hint kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: #f5f5f6;
+  background: #000000;
+  border: 1px solid rgba(245, 245, 246, 0.55);
+  border-radius: 4px;
+}
+
+.chf-ride-over {
+  color: #9d9d9d;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.chf-ride-score {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: #f5f5f6;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.chf-ride-score.is-visible {
+  opacity: 1;
+}
+
+.chf-ride-best {
+  color: #9d9d9d;
+}
+
+.chf-ride-canvas {
+  display: block;
+  width: 100%;
+  height: 116px;
+  image-rendering: pixelated;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 1024px) {
+  .chf-top {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 44px;
+    padding: 54px 24px 36px;
+  }
+
+  .chf-heading {
+    max-width: 360px;
+    font-size: 1.75rem;
+  }
+
+  .chf-right {
+    margin-top: 0;
+    width: 100%;
+    gap: 30px;
+  }
+
+  .chf-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .chf-ride-shell {
+    margin-top: -10px;
+    padding: 0 24px 8px;
+  }
+
+  .chf-ride-hud {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chf-word {
+    animation: none;
+  }
+  .chf-email-btn,
+  .chf-email-icon,
+  .chf-link,
+  .chf-link svg,
+  .chf-ride-score {
+    transition: none;
+  }
+}

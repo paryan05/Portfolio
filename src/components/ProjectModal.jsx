@@ -1,13 +1,11 @@
 import { useEffect } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { X } from 'lucide-react'
 
-export default function ProjectModal({ project, onClose, onNavigate }) {
+export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
     if (!project) return undefined
     const handleKey = (event) => {
       if (event.key === 'Escape') onClose()
-      if (event.key === 'ArrowRight') onNavigate(1)
-      if (event.key === 'ArrowLeft') onNavigate(-1)
     }
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -16,7 +14,7 @@ export default function ProjectModal({ project, onClose, onNavigate }) {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKey)
     }
-  }, [project, onClose, onNavigate])
+  }, [project, onClose])
 
   if (!project) return null
 
@@ -107,7 +105,7 @@ export default function ProjectModal({ project, onClose, onNavigate }) {
             </div>
           </div>
 
-          <div style={{ marginBottom: '1.8rem' }}>
+          <div style={{ marginBottom: '0.5rem' }}>
             <span className="mono" style={{ display: 'block', color: 'var(--ink-muted)', marginBottom: '0.65rem' }}>
               Deliverables
             </span>
@@ -118,17 +116,6 @@ export default function ProjectModal({ project, onClose, onNavigate }) {
                 </span>
               ))}
             </div>
-          </div>
-
-          <div className="modal-footer-nav">
-            <button type="button" className="modal-nav-btn" onClick={() => onNavigate(-1)}>
-              <ArrowLeft size={15} />
-              <span>Previous Project</span>
-            </button>
-            <button type="button" className="modal-nav-btn" onClick={() => onNavigate(1)}>
-              <span>Next Project</span>
-              <ArrowRight size={15} />
-            </button>
           </div>
         </div>
       </div>

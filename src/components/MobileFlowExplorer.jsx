@@ -153,13 +153,36 @@ function injectEmbedChromeCleanup(doc) {
 
 export default function MobileFlowExplorer() {
   const [activeIdx, setActiveIdx] = useState(0)
+  const [shouldLoad, setShouldLoad] = useState(false)
   const [ready, setReady] = useState(false)
   const [switching, setSwitching] = useState(false)
+  const slotRef = useRef(null)
   const iframeRef = useRef(null)
   const navTimerRef = useRef(null)
   const actionTimerRef = useRef(null)
 
   const active = TESTS[activeIdx]
+
+  // Defer mounting the 3.9 MB interactive prototype iframe until scrolled nearby
+  useEffect(() => {
+    const el = slotRef.current
+    if (!el || shouldLoad) return undefined
+    if (!('IntersectionObserver' in window)) {
+      setShouldLoad(true)
+      return undefined
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '400px 0px', threshold: 0 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [shouldLoad])
 
   const navigatePrototype = useCallback((test) => {
     const iframe = iframeRef.current
@@ -359,21 +382,24 @@ export default function MobileFlowExplorer() {
 
         {/* Right: Quiet studio stage hosting the live interactive iPhone prototype */}
         <div className="mfe-canvas">
-          <div className="mfe-phone-slot" data-ready={ready} data-switching={switching}>
+          <div ref={slotRef} className="mfe-phone-slot" data-ready={ready} data-switching={switching}>
             {!ready && (
               <div className="mfe-loading" aria-live="polite">
                 <span className="mfe-loading-dot" aria-hidden="true" />
-                <span>Loading live mobile prototype…</span>
+                <span>{shouldLoad ? 'Loading live mobile prototype…' : 'Interactive prototype loads as you scroll'}</span>
               </div>
             )}
-            <iframe
-              ref={iframeRef}
-              title={`Interactive TunnelQuiz mobile ${active.name}`}
-              src={asset('/projects/tunnelquiz/mobile-prototype.html?v=2')}
-              className="mfe-iframe"
-              onLoad={handleIframeLoad}
-              allow="camera; microphone"
-            />
+            {shouldLoad && (
+              <iframe
+                ref={iframeRef}
+                title={`Interactive TunnelQuiz mobile ${active.name}`}
+                src={asset('/projects/tunnelquiz/mobile-prototype.html?v=2')}
+                className="mfe-iframe"
+                onLoad={handleIframeLoad}
+                loading="lazy"
+                allow="camera; microphone"
+              />
+            )}
           </div>
           <span className="mfe-canvas-hint">Interactive · Try directly inside the phone</span>
         </div>

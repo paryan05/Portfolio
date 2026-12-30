@@ -1,83 +1,147 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import WorkSection from './components/WorkSection'
 import CapabilitiesSection from './components/CapabilitiesSection'
+import ToolkitDialSection from './components/ToolkitDialSection'
 import AboutSection from './components/AboutSection'
 import ContactFooter from './components/ContactFooter'
+import CustomCursor from './components/CustomCursor'
 import ProjectModal from './components/ProjectModal'
 import ShowreelModal from './components/ShowreelModal'
 import TunnelQuizCaseStudy from './components/TunnelQuizCaseStudy'
+import DesignSystemCaseStudy from './components/DesignSystemCaseStudy'
+import ZidioCaseStudy from './components/ZidioCaseStudy'
+import CskCaseStudy from './components/CskCaseStudy'
 import { projects } from './data/portfolioData'
+
+const FULL_CASE_STUDIES = {
+  tunnelquiz: '#case-study/tunnelquiz',
+  'tunnelquiz-ds': '#case-study/tunnelquiz-ds',
+  'zidio-learning': '#case-study/zidio-learning',
+  'csk-fansite': '#case-study/csk-fansite',
+}
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [reelOpen, setReelOpen] = useState(false)
+  const bgRef = useRef(null)
 
-  // Support direct hash links like #case-study/tunnelquiz
+  useEffect(() => {
+    if (bgRef.current) {
+      bgRef.current.inert = Boolean(selectedProject || reelOpen)
+    }
+    document.title = selectedProject
+      ? `${selectedProject.title} · Aryan P.`
+      : 'Aryan P. · Product Designer & AI Prototyper'
+  }, [selectedProject, reelOpen])
+
+  // Support direct hash links & browser Back/Forward closing case studies
   useEffect(() => {
     const syncFromHash = () => {
-      if (window.location.hash === '#case-study/tunnelquiz') {
-        const tq = projects.find((p) => p.id === 'tunnelquiz')
-        if (tq) setSelectedProject(tq)
+      const match = Object.entries(FULL_CASE_STUDIES).find(
+        ([, hash]) => window.location.hash === hash,
+      )
+      if (match) {
+        const project = projects.find((p) => p.id === match[0])
+        if (project) setSelectedProject(project)
+      } else {
+        setSelectedProject(null)
       }
     }
     syncFromHash()
     window.addEventListener('hashchange', syncFromHash)
-    return () => window.removeEventListener('hashchange', syncFromHash)
+    window.addEventListener('popstate', syncFromHash)
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash)
+      window.removeEventListener('popstate', syncFromHash)
+    }
   }, [])
 
   const handleSelectProject = useCallback((project) => {
     setSelectedProject(project)
-    if (project?.id === 'tunnelquiz') {
-      window.history.replaceState(null, '', '#case-study/tunnelquiz')
+    const hash = project ? FULL_CASE_STUDIES[project.id] : null
+    if (hash) {
+      if (window.location.hash !== hash) {
+        window.history.pushState(null, '', hash)
+      }
+    } else if (Object.values(FULL_CASE_STUDIES).includes(window.location.hash)) {
+      window.history.replaceState(null, '', '#work')
     }
   }, [])
 
   const handleCloseProject = useCallback(() => {
     setSelectedProject(null)
-    if (window.location.hash === '#case-study/tunnelquiz') {
+    if (Object.values(FULL_CASE_STUDIES).includes(window.location.hash)) {
       window.history.replaceState(null, '', '#work')
     }
   }, [])
 
-  const handleNavigateProject = useCallback(
-    (direction) => {
-      if (!selectedProject) return
-      const currentIdx = projects.findIndex((p) => p.id === selectedProject.id)
-      const nextIdx = (currentIdx + direction + projects.length) % projects.length
-      handleSelectProject(projects[nextIdx])
+  const handleOpenById = useCallback(
+    (id) => {
+      const target = projects.find((p) => p.id === id)
+      if (target) handleSelectProject(target)
     },
-    [selectedProject, handleSelectProject],
+    [handleSelectProject],
   )
 
-  const isFullCaseStudy = selectedProject?.id === 'tunnelquiz'
+  const handleContactFromModal = useCallback(() => {
+    setSelectedProject(null)
+    if (Object.values(FULL_CASE_STUDIES).includes(window.location.hash)) {
+      window.history.replaceState(null, '', '#contact')
+    }
+    requestAnimationFrame(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+    })
+  }, [])
+
+  const isTunnelQuiz = selectedProject?.id === 'tunnelquiz'
+  const isDesignSystem = selectedProject?.id === 'tunnelquiz-ds'
+  const isZidio = selectedProject?.id === 'zidio-learning'
+  const isCsk = selectedProject?.id === 'csk-fansite'
 
   return (
     <>
-      <Header onOpenReel={() => setReelOpen(true)} />
-      <main>
-        <Hero onOpenReel={() => setReelOpen(true)} />
-        <WorkSection onSelectProject={handleSelectProject} />
-        <CapabilitiesSection />
-        <AboutSection />
-      </main>
-      <ContactFooter />
+      <div ref={bgRef}>
+        <Header onOpenReel={() => setReelOpen(true)} />
+        <main>
+          <Hero onOpenReel={() => setReelOpen(true)} />
+          <WorkSection onSelectProject={handleSelectProject} />
+          <CapabilitiesSection />
+          <ToolkitDialSection />
+          <AboutSection />
+        </main>
+        <ContactFooter />
+      </div>
 
-      {isFullCaseStudy ? (
+      {isTunnelQuiz ? (
         <TunnelQuizCaseStudy
           onClose={handleCloseProject}
-          onNextProject={() => handleNavigateProject(1)}
+        />
+      ) : isDesignSystem ? (
+        <DesignSystemCaseStudy
+          onClose={handleCloseProject}
+          onContact={handleContactFromModal}
+        />
+      ) : isZidio ? (
+        <ZidioCaseStudy
+          onClose={handleCloseProject}
+          onOpenNext={() => handleOpenById('csk-fansite')}
+        />
+      ) : isCsk ? (
+        <CskCaseStudy
+          onClose={handleCloseProject}
+          onOpenNext={() => handleOpenById('tunnelquiz')}
         />
       ) : (
         <ProjectModal
           project={selectedProject}
           onClose={handleCloseProject}
-          onNavigate={handleNavigateProject}
         />
       )}
 
       <ShowreelModal isOpen={reelOpen} onClose={() => setReelOpen(false)} />
+      <CustomCursor />
     </>
   )
 }

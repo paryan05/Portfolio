@@ -39,7 +39,7 @@ const STEPS = [
     title: 'System & prototype',
     summary: 'Tokens, edge states & working HTML flows',
     detail:
-      'Built semantic tokens and defined empty, loading, error, and edge-case states — then validated them in clickable HTML prototypes using Claude Code, Claude Design, Onlook, and Figma Make.',
+      'Built semantic tokens and defined empty, loading, error, and edge-case states, then validated them in clickable HTML prototypes using Claude Code, Claude Design, Onlook, and Figma Make.',
     deliverables: 'Semantic tokens · State specs · HTML prototypes',
     phase: 'Foundations & Prototyping',
   },
@@ -71,7 +71,7 @@ export default function RedesignProcessGraphic() {
 
   return (
     <div className="rpg">
-      {/* Flat Swiss-grid 5-step timeline diagram — sits directly on the page canvas */}
+      {/* Flat Swiss-grid 5-step timeline diagram (sits directly on the page canvas) */}
       <div className="rpg-diagram" role="tablist" aria-label="Redesign process steps">
         {STEPS.map((s, idx) => {
           const isActive = idx === activeIdx
@@ -142,7 +142,7 @@ export default function RedesignProcessGraphic() {
       >
         <div className="rpg-detail-main">
           <span className="rpg-detail-kicker">
-            {step.n} — {step.phase}
+            {step.n} · {step.phase}
           </span>
           <p className="rpg-detail-text">{step.detail}</p>
         </div>

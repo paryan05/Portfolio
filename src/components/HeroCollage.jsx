@@ -11,7 +11,7 @@ const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3)
  * - At rest near the top of the page, only the center Admin Dashboard anchors the fold
  *   while the four supporting cards sit tucked slightly behind it at low opacity/scale.
  * - As you scroll down, all four cards smoothly fan outward, scale to 1, and sharpen to
- *   opacity 1 — and smoothly tuck back behind when you scroll up (100% reversible).
+ *   opacity 1, and smoothly tuck back behind when you scroll up (100% reversible).
  * - Staggered progress windows create an organic wave (top pair leads, bottom pair trails).
  *
  * Strictly GPU-only (transform: translate3d + scale, opacity) inside a single rAF listener.
@@ -119,8 +119,8 @@ export default function HeroCollage({ scrollRef, onInspect }) {
           className="tqc-win tqc-main"
           onClick={() =>
             onInspect({
-              src: asset('/projects/tunnelquiz/tq-dashboard.png'),
-              caption: 'TunnelQuiz — Live Admin Dashboard (header & daily overview)',
+              src: asset('/projects/tunnelquiz/tq-dashboard.webp'),
+              caption: 'TunnelQuiz · Live Admin Dashboard (header & daily overview)',
             })
           }
           aria-label="Inspect live admin dashboard full size"
@@ -135,7 +135,7 @@ export default function HeroCollage({ scrollRef, onInspect }) {
           </div>
           <div className="tqc-media tqc-media-main">
             <img
-              src={asset('/projects/tunnelquiz/tq-dashboard.png')}
+              src={asset('/projects/tunnelquiz/tq-dashboard.webp')}
               alt="TunnelQuiz live admin dashboard with header bar"
             />
           </div>
@@ -149,8 +149,8 @@ export default function HeroCollage({ scrollRef, onInspect }) {
           className="tqc-win tqc-win-sm"
           onClick={() =>
             onInspect({
-              src: asset('/projects/tunnelquiz/tq-global-analytics.png'),
-              caption: 'TunnelQuiz — Global Analytics (KPIs, Attempts trend & funnel)',
+              src: asset('/projects/tunnelquiz/tq-global-analytics.webp'),
+              caption: 'TunnelQuiz · Global Analytics (KPIs, Attempts trend & funnel)',
             })
           }
           aria-label="Inspect Global Analytics full size"
@@ -165,7 +165,7 @@ export default function HeroCollage({ scrollRef, onInspect }) {
           </div>
           <div className="tqc-media tqc-media-analytics">
             <img
-              src={asset('/projects/tunnelquiz/tq-global-analytics.png')}
+              src={asset('/projects/tunnelquiz/tq-global-analytics.webp')}
               alt="TunnelQuiz full global analytics dashboard"
             />
           </div>
@@ -218,14 +218,14 @@ export default function HeroCollage({ scrollRef, onInspect }) {
           className="tqc-phone-btn"
           onClick={() =>
             onInspect({
-              src: asset('/projects/tunnelquiz/tq-hero-face-capture.png'),
-              caption: 'Candidate Mobile Flow · Step 09 — Face capture verification',
+              src: asset('/projects/tunnelquiz/tq-hero-face-capture.webp'),
+              caption: 'Candidate Mobile Flow · Step 09: Face capture verification',
             })
           }
           aria-label="Inspect mobile face capture screen full size"
         >
           <img
-            src={asset('/projects/tunnelquiz/tq-hero-face-capture.png')}
+            src={asset('/projects/tunnelquiz/tq-hero-face-capture.webp')}
             alt="TunnelQuiz mobile candidate face capture screen"
           />
         </button>
@@ -237,14 +237,14 @@ export default function HeroCollage({ scrollRef, onInspect }) {
           className="tqc-phone-btn"
           onClick={() =>
             onInspect({
-              src: asset('/projects/tunnelquiz/tq-hero-ai-video.png'),
-              caption: 'Candidate Mobile Flow · Step 14 — AI Video interview (active state)',
+              src: asset('/projects/tunnelquiz/tq-hero-ai-video.webp'),
+              caption: 'Candidate Mobile Flow · Step 14: AI Video interview (active state)',
             })
           }
           aria-label="Inspect mobile AI video interview screen full size"
         >
           <img
-            src={asset('/projects/tunnelquiz/tq-hero-ai-video.png')}
+            src={asset('/projects/tunnelquiz/tq-hero-ai-video.webp')}
             alt="TunnelQuiz mobile AI video interview screen"
           />
         </button>

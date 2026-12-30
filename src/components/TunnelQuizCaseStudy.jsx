@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Maximize2, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Maximize2 } from 'lucide-react'
 import './TunnelQuizCaseStudy.css'
+import './CaseStudyShared.css'
 import RedesignProcessGraphic from './RedesignProcessGraphic'
 import HeroCollage from './HeroCollage'
 import MobileFlowExplorer from './MobileFlowExplorer'
+import CaseStudyLightbox from './CaseStudyLightbox'
+import { handleTabKeyDown } from '../utils/tabKeyboard'
 import { asset } from '../utils/asset'
 
 const ANALYTICS_VIEWS = [
@@ -11,7 +14,7 @@ const ANALYTICS_VIEWS = [
     id: 'global',
     label: 'Global',
     title: 'Global Analytics',
-    src: asset('/projects/tunnelquiz/tq-global-analytics.png'),
+    src: asset('/projects/tunnelquiz/tq-global-analytics.webp'),
     meta: 'Organization-wide · Overview',
     lead: 'Organization-wide health at a glance: KPIs, submission trend, funnel drop-off, and status breakdowns.',
     points: [
@@ -24,7 +27,7 @@ const ANALYTICS_VIEWS = [
     id: 'assessment',
     label: 'Assessment',
     title: 'Assessment Analytics',
-    src: asset('/projects/tunnelquiz/tq-assessment-analytics.png'),
+    src: asset('/projects/tunnelquiz/tq-assessment-analytics.webp'),
     meta: 'Backend engineer screen',
     lead: 'Scoped directly inside an assessment next to Tests, Invite, Candidates, and Proctoring.',
     points: [
@@ -37,7 +40,7 @@ const ANALYTICS_VIEWS = [
     id: 'test',
     label: 'Test',
     title: 'Test Analytics',
-    src: asset('/projects/tunnelquiz/tq-test-analytics.png'),
+    src: asset('/projects/tunnelquiz/tq-test-analytics.webp'),
     meta: 'Explain a system design',
     lead: 'Test-level score and duration histograms paired with cross-assessment comparisons.',
     points: [
@@ -52,7 +55,7 @@ const TEST_VIEWS = [
   {
     id: 'chat',
     label: 'AI Chat',
-    src: asset('/projects/tunnelquiz/tq-ai-chat.png'),
+    src: asset('/projects/tunnelquiz/tq-ai-chat.webp'),
     meta: 'Conversational interview',
     lead: 'A calm conversational space that keeps reference material visible on the left and pauses the timer while the AI responds.',
     points: [
@@ -64,7 +67,7 @@ const TEST_VIEWS = [
   {
     id: 'video',
     label: 'AI Video',
-    src: asset('/projects/tunnelquiz/tq-ai-video.png'),
+    src: asset('/projects/tunnelquiz/tq-ai-video.webp'),
     meta: 'Spoken interview',
     lead: 'Lowers camera anxiety with a clear self-preview, plain 3-step guidance, and clear network-drop recovery copy.',
     points: [
@@ -76,7 +79,7 @@ const TEST_VIEWS = [
   {
     id: 'coding',
     label: 'Coding',
-    src: asset('/projects/tunnelquiz/tq-coding-test.png'),
+    src: asset('/projects/tunnelquiz/tq-coding-test.webp'),
     meta: 'Stage 4 of 4 · Practical',
     lead: 'Explains the rules before the clock begins: two problems, shared 45-minute timer, unlimited sample runs, hidden final tests.',
     points: [
@@ -91,8 +94,8 @@ const BRAND_SWATCHES = [
   { name: 'Primary', hex: '#007E65', ink: '#FFFFFF' },
   { name: 'Tint', hex: '#D1E8E3', ink: '#202020' },
   { name: 'Ink', hex: '#202020', ink: '#FFFFFF' },
-  { name: 'Success', hex: '#16A34A', ink: '#FFFFFF' },
-  { name: 'Warning', hex: '#DC6803', ink: '#FFFFFF' },
+  { name: 'Success', hex: '#16A34A', ink: '#0A0A0A' },
+  { name: 'Warning', hex: '#DC6803', ink: '#0A0A0A' },
   { name: 'Error', hex: '#D92D20', ink: '#FFFFFF' },
   { name: 'Purple', hex: '#7A5AF8', ink: '#FFFFFF' },
 ]
@@ -101,36 +104,36 @@ const DS_VIEWS = [
   {
     id: 'foundations',
     label: 'Foundations',
-    src: asset('/projects/tunnelquiz/tq-ds-foundations.png'),
-    caption: 'Design System v4 overview — 11 foundations spanning tokens, colour, type, 4px spacing, radius, shadows, motion, and Hugeicons.',
+    src: asset('/projects/tunnelquiz/tq-ds-foundations.webp'),
+    caption: 'Design system overview covering tokens, color, typography, 4px spacing, radius, shadows, motion, and Hugeicons.',
   },
   {
     id: 'buttons',
     label: 'Buttons',
-    src: asset('/projects/tunnelquiz/tq-ds-buttons.png'),
-    caption: 'Component documentation parity with Untitled UI React — Preview, Skeleton, Code tabs, states, props, accessibility, and FAQs.',
+    src: asset('/projects/tunnelquiz/tq-ds-buttons.webp'),
+    caption: 'Consistent component documentation with Preview, Skeleton, Code tabs, states, props, accessibility, and FAQs.',
   },
   {
     id: 'badges',
     label: 'Badges',
-    src: asset('/projects/tunnelquiz/tq-ds-badges.png'),
-    caption: 'Semantic status badges kept strictly separate from brand green — Published, Due in 3 days, Overdue, Compliance, and neutral counts.',
+    src: asset('/projects/tunnelquiz/tq-ds-badges.webp'),
+    caption: 'Semantic status badges kept strictly separate from brand emerald: Published, Due in 3 days, Overdue, Compliance, and neutral counts.',
   },
   {
     id: 'contrast',
     label: 'Contrast QA',
-    src: asset('/projects/tunnelquiz/tq-ds-contrast.png'),
-    caption: 'Live WCAG AA contrast sheet auditing text pairs (≥4.5:1), focus rings, icons, and control borders (≥3:1) directly against semantic tokens.',
+    src: asset('/projects/tunnelquiz/tq-ds-contrast.webp'),
+    caption: 'Live WCAG AA contrast sheet auditing text pairs (>=4.5:1), focus rings, icons, and control borders (>=3:1) directly against semantic tokens.',
   },
 ]
 
 const SYSTEM_SPECS = [
-  { label: 'Coverage', value: '84 documented pages — Base (49), Application UI (16) & Candidate side (19)' },
-  { label: 'Token architecture', value: 'Tier 1 raw scales (14 palettes, 25 → 950) mapped to Tier 2 semantic tokens; no raw hexes in components' },
-  { label: 'Grid & QA rules', value: 'Even 2px grid (1px hairline exception) enforced by check-odd-values.py and audit-hardcodes.py' },
-  { label: 'Typography', value: 'Manrope (10–36px, 14/20 in 28px controls) + JetBrains Mono in app UI · Poppins on tunnelquiz.com' },
+  { label: 'Coverage', value: '87 component directories (50 Base, 18 Application, 19 Candidate) + 21 foundation guides' },
+  { label: 'Token architecture', value: 'Tier 1 raw scales (14 palettes, 25 to 950) mapped to Tier 2 semantic tokens; no raw hexes in components' },
+  { label: 'Grid & spacing', value: 'Compact 28px default control scale on an even 2px grid with a 1px hairline exception' },
+  { label: 'Typography', value: 'Manrope (10-36px, 14/20 in 28px controls) + JetBrains Mono in app UI, Poppins on tunnelquiz.com' },
   { label: 'Iconography', value: 'Hugeicons Stroke Rounded (6,228 icons), mapped strictly to control height (12 / 16 / 20px)' },
-  { label: 'Brand rule', value: 'Brand emerald (#007E65) drives action, selection & focus — never status, scores, or pass/fail' },
+  { label: 'Brand rule', value: 'Brand emerald (#007E65) drives action, selection & focus, never status, scores, or pass/fail' },
 ]
 
 const FLOW_LEDGER = [
@@ -257,7 +260,7 @@ function InteractivePlate({ src, alt, caption, onInspect }) {
   )
 }
 
-export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
+export default function TunnelQuizCaseStudy({ onClose }) {
   const scrollRef = useRef(null)
   const [progress, setProgress] = useState(0)
   const [activeSection, setActiveSection] = useState('process')
@@ -300,10 +303,14 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
       const rootRect = root.getBoundingClientRect()
       const rootTop = rootRect.top
       let current = SECTIONS[0].id
-      for (const s of SECTIONS) {
-        const el = root.querySelector(`#${s.id}`)
-        if (el && el.getBoundingClientRect().top - rootTop <= 200) {
-          current = s.id
+      if (max > 0 && scrollTop >= max - 40) {
+        current = SECTIONS[SECTIONS.length - 1].id
+      } else {
+        for (const s of SECTIONS) {
+          const el = root.querySelector(`#${s.id}`)
+          if (el && el.getBoundingClientRect().top - rootTop <= 200) {
+            current = s.id
+          }
         }
       }
       setActiveSection(current)
@@ -325,28 +332,6 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
       if (!raf) raf = requestAnimationFrame(updateOnScroll)
     }
 
-    // One-shot gentle scroll reveal for below-the-fold sections
-    const reveals = root.querySelectorAll('.ed-reveal')
-    let observer = null
-    if (reduceMotion) {
-      reveals.forEach((el) => el.classList.add('is-in'))
-    } else if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in')
-              observer?.unobserve(entry.target)
-            }
-          })
-        },
-        { root, rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-      )
-      reveals.forEach((el) => observer.observe(el))
-    } else {
-      reveals.forEach((el) => el.classList.add('is-in'))
-    }
-
     updateOnScroll()
     root.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
@@ -354,7 +339,6 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
       root.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (raf) cancelAnimationFrame(raf)
-      observer?.disconnect()
     }
   }, [])
 
@@ -419,8 +403,8 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
 
       {/* Main editorial scroll container */}
       <div ref={scrollRef} className="ed-scroll">
-        <main className="ed-main">
-          {/* 01. HERO — 12-column editorial grid */}
+        <div className="ed-main">
+          {/* 01. HERO (12-column editorial grid) */}
           <section id="overview" className="ed-hero">
             <div className="ed-container ed-hero-grid">
               <div className="ed-hero-top">
@@ -441,12 +425,12 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
               <div className="ed-hero-copy">
                 <div className="ed-brand-eyebrow ed-enter-deco">
                   <img
-                    src={asset('/projects/tunnelquiz/tq-logo-horizontal.png')}
+                    src={asset('/projects/tunnelquiz/tq-logo-horizontal.webp')}
                     alt="TunnelQuiz"
                     className="ed-eyebrow-logo"
                   />
                   <span className="ed-eyebrow-sep" aria-hidden="true" />
-                  <span className="mono ed-muted">Case Study 01 · Codewinglet</span>
+                  <span className="mono ed-muted">Codewinglet</span>
                 </div>
 
                 <h1 className="ed-title ed-enter-lead">
@@ -456,7 +440,7 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
 
                 <p className="ed-deck ed-enter-support">
                   An AI-proctored online assessment platform across hiring, workforce evaluation, and
-                  education — reworking core admin workflows, a three-tier analytics suite, responsive
+                  education: reworking core admin workflows, a three-tier analytics suite, responsive
                   mobile journeys, and three AI test formats.
                 </p>
               </div>
@@ -489,8 +473,8 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
             </div>
           </section>
 
-          {/* 02. THE SHORT VERSION — 12-col summary + 4 KPI strip */}
-          <section className="ed-band ed-band-full ed-summary-band ed-reveal">
+          {/* 02. THE SHORT VERSION (12-col summary + 4 KPI strip) */}
+          <section className="ed-band ed-band-full ed-summary-band">
             <div className="ed-container">
               <h2 className="ed-summary-heading">The short version</h2>
 
@@ -546,7 +530,7 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
             </div>
           </section>
 
-          {/* BODY CHAPTERS — Sidebar lives in-flow right beside content & sticks on scroll */}
+          {/* BODY CHAPTERS: Sidebar lives in-flow right beside content & sticks on scroll */}
           <div className="ed-chapters-shell ed-container">
             <aside className="ed-toc-col" aria-label="On this page">
               <div className="ed-toc">
@@ -576,8 +560,8 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
 
             <div className="ed-chapters">
 
-              {/* 03. WAY OF WORKING — Interactive 6-step graphical redesign process */}
-              <section id="process" className="ed-band ed-reveal">
+              {/* 03. WAY OF WORKING (Interactive 5-step graphical redesign process) */}
+              <section id="process" className="ed-band">
                 <div className="ed-wrap-wide">
                   <div className="ed-prose-head">
                     <span className="mono ed-label">Way of working</span>
@@ -592,8 +576,8 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                 </div>
               </section>
 
-              {/* 04. ADMIN REDESIGN — Hairline ledger + two clean spreads */}
-              <section id="admin" className="ed-band ed-reveal">
+              {/* 04. ADMIN REDESIGN (Hairline ledger + two clean spreads) */}
+              <section id="admin" className="ed-band">
                 <div className="ed-wrap">
                   <div className="ed-prose-head">
                     <span className="mono ed-label">Admin experience</span>
@@ -635,9 +619,9 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                       <button
                         type="button"
                         className="ed-plate-btn"
-                        onClick={() => setLightbox({ src: asset('/projects/tunnelquiz/01-admin-dashboard.png'), caption: 'Live TunnelQuiz admin sign-in screen' })}
+                        onClick={() => setLightbox({ src: asset('/projects/tunnelquiz/01-admin-dashboard.webp'), caption: 'Live TunnelQuiz admin sign-in screen' })}
                       >
-                        <img src={asset('/projects/tunnelquiz/01-admin-dashboard.png')} alt="TunnelQuiz admin sign-in screen" />
+                        <img src={asset('/projects/tunnelquiz/01-admin-dashboard.webp')} alt="TunnelQuiz admin sign-in screen" loading="eager" decoding="async" />
                         <span className="ed-plate-zoom"><Maximize2 size={13} /> Inspect</span>
                       </button>
                     </figure>
@@ -657,9 +641,9 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                       <button
                         type="button"
                         className="ed-plate-btn"
-                        onClick={() => setLightbox({ src: asset('/projects/tunnelquiz/tq-library-flow.png'), caption: 'Library → Add Test flow' })}
+                        onClick={() => setLightbox({ src: asset('/projects/tunnelquiz/tq-library-flow.webp'), caption: 'Library → Add Test flow' })}
                       >
-                        <img src={asset('/projects/tunnelquiz/tq-library-flow.png')} alt="TunnelQuiz test library interface" />
+                        <img src={asset('/projects/tunnelquiz/tq-library-flow.webp')} alt="TunnelQuiz test library interface" loading="eager" decoding="async" />
                         <span className="ed-plate-zoom"><Maximize2 size={13} /> Inspect</span>
                       </button>
                     </figure>
@@ -667,8 +651,8 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                 </div>
               </section>
 
-              {/* 06. ANALYTICS SUITE — Same underline tabs + asymmetric editorial layout as Test UIs */}
-              <section id="analytics" className="ed-band ed-reveal">
+              {/* 06. ANALYTICS SUITE (Same underline tabs + asymmetric editorial layout as Test UIs) */}
+              <section id="analytics" className="ed-band">
                 <div className="ed-wrap">
                   <div className="ed-prose-head">
                     <span className="mono ed-label">Analytics suite</span>
@@ -680,14 +664,18 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                   </div>
 
                   <div className="ed-underline-tabs ed-tabs-wide" role="tablist" aria-label="Analytics views">
-                    {ANALYTICS_VIEWS.map((v) => (
+                    {ANALYTICS_VIEWS.map((v, idx) => (
                       <button
                         key={v.id}
                         type="button"
                         role="tab"
                         aria-selected={analyticsId === v.id}
+                        tabIndex={analyticsId === v.id ? 0 : -1}
                         className={analyticsId === v.id ? 'is-active' : ''}
                         onClick={() => setAnalyticsId(v.id)}
+                        onKeyDown={(e) =>
+                          handleTabKeyDown(e, ANALYTICS_VIEWS, idx, (next) => setAnalyticsId(next.id))
+                        }
                       >
                         {v.label}
                       </button>
@@ -700,9 +688,9 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                     <button
                       type="button"
                       className="ed-plate-btn"
-                      onClick={() => setLightbox({ src: analytics.src, caption: `${analytics.title} — ${analytics.meta}` })}
+                      onClick={() => setLightbox({ src: analytics.src, caption: `${analytics.title} · ${analytics.meta}` })}
                     >
-                      <img src={analytics.src} alt={`TunnelQuiz ${analytics.title}`} />
+                      <img src={analytics.src} alt={`TunnelQuiz ${analytics.title}`} loading="eager" decoding="async" />
                       <span className="ed-plate-zoom"><Maximize2 size={13} /> Inspect</span>
                     </button>
                   </figure>
@@ -720,8 +708,8 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                 </div>
               </section>
 
-              {/* 07. THREE AI TEST UIs — Underline tabs + asymmetric editorial view */}
-              <section id="tests" className="ed-band ed-reveal">
+              {/* 07. THREE AI TEST UIs (Underline tabs + asymmetric editorial view) */}
+              <section id="tests" className="ed-band">
                 <div className="ed-wrap">
                   <div className="ed-prose-head">
                     <span className="mono ed-label">Candidate experience · 3 test UIs</span>
@@ -733,14 +721,18 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                   </div>
 
                   <div className="ed-underline-tabs ed-tabs-wide" role="tablist" aria-label="AI test interfaces">
-                    {TEST_VIEWS.map((v) => (
+                    {TEST_VIEWS.map((v, idx) => (
                       <button
                         key={v.id}
                         type="button"
                         role="tab"
                         aria-selected={testId === v.id}
+                        tabIndex={testId === v.id ? 0 : -1}
                         className={testId === v.id ? 'is-active' : ''}
                         onClick={() => setTestId(v.id)}
+                        onKeyDown={(e) =>
+                          handleTabKeyDown(e, TEST_VIEWS, idx, (next) => setTestId(next.id))
+                        }
                       >
                         {v.label}
                       </button>
@@ -753,9 +745,9 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                     <button
                       type="button"
                       className="ed-plate-btn"
-                      onClick={() => setLightbox({ src: testView.src, caption: `${testView.label} — ${testView.meta}` })}
+                      onClick={() => setLightbox({ src: testView.src, caption: `${testView.label} · ${testView.meta}` })}
                     >
-                      <img src={testView.src} alt={`TunnelQuiz ${testView.label} test interface`} />
+                      <img src={testView.src} alt={`TunnelQuiz ${testView.label} test interface`} loading="eager" decoding="async" />
                       <span className="ed-plate-zoom"><Maximize2 size={13} /> Inspect</span>
                     </button>
                   </figure>
@@ -773,24 +765,24 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                 </div>
               </section>
 
-              {/* 08. MOBILE RESPONSIVE — 4 live interactive mobile test types inside original iPhone bezel */}
-              <section id="mobile" className="ed-band ed-reveal">
+              {/* 08. MOBILE RESPONSIVE (4 live interactive mobile test types inside original iPhone bezel) */}
+              <section id="mobile" className="ed-band">
                 <div className="ed-wrap-wide">
                   <MobileFlowExplorer />
                 </div>
               </section>
 
               {/* 09. DESIGN SYSTEM + BRAND + TOOLS */}
-              <section id="system" className="ed-band ed-reveal">
+              <section id="system" className="ed-band">
                 <div className="ed-wrap">
                   <div className="ed-prose-head">
-                    <span className="mono ed-label">System &amp; brand · Design System v4</span>
-                    <h2>Built on semantic tokens and Untitled UI parity.</h2>
+                    <span className="mono ed-label">System &amp; brand · Part 2 companion</span>
+                    <h2>Built on semantic tokens and compact density.</h2>
                     <p>
-                      A light-mode-only system uniting 84 documented component pages (including 19
-                      exam-specific candidate modules like Timer, QuestionGrid, and Pip), 21
-                      foundation guidelines, and automated token audits. Brand green drives action,
-                      selection, and focus — never status, scores, or pass/fail. Click any swatch to copy.
+                      A light-mode system uniting 87 components (50 Base, 18 Application, and 19
+                      Candidate modules including Timer, QuestionGrid, and Pip) with 21 foundation
+                      guides. Brand emerald drives action, selection, and focus, never status,
+                      scores, or pass/fail. Click any swatch to copy.
                     </p>
                   </div>
 
@@ -811,17 +803,21 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                   </div>
                 </div>
 
-                {/* Live Design System v4 Documentation Switcher */}
+                {/* Live Design System Documentation Switcher */}
                 <div className="ed-wrap" style={{ marginTop: '3.25rem' }}>
-                  <div className="ed-underline-tabs ed-tabs-wide" role="tablist" aria-label="Design System v4 documentation views">
-                    {DS_VIEWS.map((v) => (
+                  <div className="ed-underline-tabs ed-tabs-wide" role="tablist" aria-label="Design system documentation views">
+                    {DS_VIEWS.map((v, idx) => (
                       <button
                         key={v.id}
                         type="button"
                         role="tab"
                         aria-selected={dsId === v.id}
+                        tabIndex={dsId === v.id ? 0 : -1}
                         className={dsId === v.id ? 'is-active' : ''}
                         onClick={() => setDsId(v.id)}
+                        onKeyDown={(e) =>
+                          handleTabKeyDown(e, DS_VIEWS, idx, (next) => setDsId(next.id))
+                        }
                       >
                         {v.label}
                       </button>
@@ -834,9 +830,9 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                     <button
                       type="button"
                       className="ed-plate-btn"
-                      onClick={() => setLightbox({ src: dsView.src, caption: `Design System v4 · ${dsView.label}` })}
+                      onClick={() => setLightbox({ src: dsView.src, caption: `TunnelQuiz Design System · ${dsView.label}` })}
                     >
-                      <img src={dsView.src} alt={`TunnelQuiz Design System v4 ${dsView.label}`} />
+                      <img src={dsView.src} alt={`TunnelQuiz Design System ${dsView.label}`} loading="eager" decoding="async" />
                       <span className="ed-plate-zoom"><Maximize2 size={13} /> Inspect</span>
                     </button>
                     <figcaption className="ed-caption">{dsView.caption}</figcaption>
@@ -870,14 +866,14 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
               </section>
 
               {/* 10. REFLECTION + FOOTER NAV */}
-              <section className="ed-band ed-surface-footer ed-last ed-reveal">
+              <section className="ed-band ed-surface-footer ed-last">
                 <div className="ed-wrap">
                   <div className="ed-reflect">
                     <div>
                       <span className="mono ed-label">What I learned</span>
                       <ul>
                         <li>Fast AI-built MVPs save weeks early on, yet human UX critique is still what turns screens into a calm, coherent product.</li>
-                        <li>Edge cases reveal real product quality — ultra-long strings, ungraded states, and missing pass marks caught issues happy paths never showed.</li>
+                        <li>Edge cases reveal real product quality: ultra-long strings, ungraded states, and missing pass marks caught issues happy paths never showed.</li>
                         <li>Clickable HTML prototypes sharpened feedback immediately because reviewers tested real interactions rather than static slides.</li>
                       </ul>
                     </div>
@@ -897,39 +893,25 @@ export default function TunnelQuizCaseStudy({ onClose, onNextProject }) {
                       <ArrowLeft size={16} />
                       <span>Back to portfolio</span>
                     </button>
-                    <button type="button" className="ed-footer-link is-next" onClick={onNextProject}>
-                      <span>Next project</span>
-                      <ArrowRight size={16} />
-                    </button>
                   </footer>
                 </div>
               </section>
             </div>
           </div>
-        </main>
+        </div>
       </div>
+
+      <span className="sr-only" role="status" aria-live="polite">
+        {copiedHex ? `Copied ${copiedHex} to clipboard` : ''}
+      </span>
 
       {/* Lightbox */}
       {lightbox && (
-        <div
-          className="ed-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.caption}
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            className="ed-lightbox-close"
-            onClick={() => setLightbox(null)}
-            aria-label="Close image preview"
-          >
-            <X size={16} />
-            <span>Close</span>
-          </button>
-          <img src={lightbox.src} alt={lightbox.caption} onClick={(e) => e.stopPropagation()} />
-          <p>{lightbox.caption}</p>
-        </div>
+        <CaseStudyLightbox
+          src={lightbox.src}
+          caption={lightbox.caption}
+          onClose={() => setLightbox(null)}
+        />
       )}
     </div>
   )

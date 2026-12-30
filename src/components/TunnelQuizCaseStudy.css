@@ -1,4 +1,4 @@
-/* Editorial case study — restraint, typography, hairline rules, zero box soup */
+/* Editorial case study: restraint, typography, hairline rules, zero box soup */
 
 .ed-overlay {
   /* Exact tokens extracted from https://tunnelquiz.com/ */
@@ -60,12 +60,12 @@
 
 @keyframes ed-overlay-in {
   from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.99);
+    opacity: 1;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -907,6 +907,26 @@
   letter-spacing: -0.01em;
 }
 
+.ed-compare-row > div {
+  min-width: 0;
+}
+
+.ed-compare-row .ed-micro {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: #f1f5f4;
+  color: var(--ed-muted);
+  margin-bottom: 0.45rem;
+}
+
+.ed-compare-row .ed-micro.is-accent {
+  background: var(--ed-accent-soft);
+  color: var(--ed-accent-dark);
+}
+
 .ed-compare-row p {
   margin: 0;
   font-size: 0.92rem;
@@ -1473,7 +1493,7 @@
 
 /* ---------------- Responsive ---------------- */
 
-@media (max-width: 1120px) {
+@media (max-width: 768px) {
   .ed-mobile-bar {
     display: block;
   }
@@ -1816,19 +1836,70 @@
     line-height: 1.48;
   }
 
-  /* Tighter Before / After admin comparison rows */
+  /* Compact horizontal snap-scroll Before / After cards on mobile */
+  .ed-ledger-compare {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: none;
+    gap: 0.75rem;
+    border-top: 0;
+    padding: 0.15rem 0 0.65rem;
+  }
+
+  .ed-ledger-compare::-webkit-scrollbar {
+    display: none;
+  }
+
   .ed-compare-row {
-    padding: 1rem 0;
-    gap: 0.55rem;
+    flex: 0 0 84%;
+    max-width: 310px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 1rem;
+    border: 1px solid var(--ed-rule);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px -14px rgba(10, 42, 34, 0.18);
   }
 
   .ed-compare-row h3 {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ed-ink);
+  }
+
+  .ed-compare-row > div {
+    padding: 0.7rem 0.75rem;
+    border-radius: 10px;
+    background: #f6f8f7;
+    border: 1px solid #e6ece9;
+  }
+
+  .ed-compare-row > div:last-child {
+    background: #eef7f4;
+    border-color: rgba(0, 126, 101, 0.22);
+  }
+
+  .ed-compare-row .ed-micro {
+    margin-bottom: 0.35rem;
+    font-size: 0.62rem;
+    height: 18px;
+  }
+
+  .ed-compare-row .ed-micro.is-accent {
+    background: rgba(0, 126, 101, 0.14);
+    color: var(--ed-accent-dark);
   }
 
   .ed-compare-row p {
-    font-size: 0.84rem;
-    line-height: 1.48;
+    font-size: 0.82rem;
+    line-height: 1.46;
   }
 
   /* Cleaner reflection & footer bullets */
@@ -1852,12 +1923,40 @@
     font-size: 0.86rem;
   }
 
+  /* Crisp grouped spec card on mobile (System architecture & Tools stack) */
+  .ed-ledger-tools {
+    border: 1px solid var(--ed-rule);
+    border-radius: 14px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
   .ed-ledger-tools li {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+    padding: 0.78rem 0.95rem;
+    border-bottom: 1px solid var(--ed-rule);
+  }
+
+  .ed-ledger-tools li:last-child {
+    border-bottom: 0;
+  }
+
+  .ed-ledger-tools strong {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ed-accent-dark);
+    letter-spacing: 0.01em;
+  }
+
+  .ed-ledger-tools span {
+    font-size: 0.81rem;
+    line-height: 1.44;
+    color: var(--ed-body);
   }
 
   .ed-ext-link span {
     display: none;
   }
 }
+

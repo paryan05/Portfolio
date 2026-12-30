@@ -1,0 +1,154 @@
+/* Figma-style multiplayer custom cursor.
+ * Matches the Hero's Figma arrow & hand geometry (sharp arrow tip, white stroke,
+ * subtle drop shadow, corner-pinned label pill) with zero dot or ring overlays.
+ * Active only on fine-pointer hover devices and yields cleanly to:
+ *  - .canvas-hero (keeps its bespoke Guest + Aryan P. multiplayer cursors)
+ *  - native text inputs, selects, and disabled controls
+ *  - keyboard navigation and touch devices
+ */
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-custom-cursor='active'],
+  html[data-custom-cursor='active'] body,
+  html[data-custom-cursor='active'] * {
+    cursor: none !important;
+  }
+
+  .cc-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms var(--ease);
+    will-change: opacity;
+  }
+
+  .cc-root.is-visible {
+    opacity: 1;
+  }
+
+  /* Primary arrow / hand anchor: tracks pointer 1:1 with exact tip alignment */
+  .cc-pointer-anchor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+
+  .cc-cursor-glyph {
+    position: relative;
+    transform-origin: 3px 2px;
+    transform: translate(-3px, -2px) scale(1);
+    transition: transform 120ms var(--ease);
+  }
+
+  .cc-root.is-pressed .cc-cursor-glyph {
+    transform: translate(-3px, -2px) scale(0.88);
+  }
+
+  .cc-arrow-svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.24));
+  }
+
+  .cc-hand-svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    transform: translate(-4px, 0);
+    filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.22));
+  }
+
+  /* Figma corner-pinned label pill trailing the arrow tip */
+  .cc-tag-anchor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+
+  .cc-tag {
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid #ffffff;
+    background: #667799;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(13, 19, 17, 0.18);
+    transform-origin: top left;
+    transform: scale(0.9);
+    opacity: 0;
+    transition:
+      transform 160ms var(--ease),
+      opacity 130ms var(--ease),
+      background-color 140ms var(--ease);
+  }
+
+  .cc-root.has-tag .cc-tag {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .cc-root.has-tag.is-pressed .cc-tag {
+    transform: scale(0.94);
+  }
+
+  .cc-tag.is-emerald {
+    background: var(--accent);
+  }
+
+  .cc-tag.is-ink {
+    background: var(--ink);
+  }
+
+  .cc-tag.is-slate {
+    background: #667799;
+  }
+
+  .cc-tag-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+}
+
+/* Reduced motion: keep crisp Figma arrow & instant tag fades without scaling */
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .cc-cursor-glyph,
+  .cc-tag {
+    transition:
+      opacity 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .cc-cursor-glyph {
+    transform: translate(-3px, -2px) scale(1) !important;
+  }
+
+  .cc-tag {
+    transform: scale(1) !important;
+  }
+}
+
+/* Ensure touch / coarse-pointer devices never render the custom cursor */
+@media (hover: none), (pointer: coarse) {
+  .cc-root {
+    display: none !important;
+  }
+}
