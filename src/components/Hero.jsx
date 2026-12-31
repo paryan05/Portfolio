@@ -867,6 +867,12 @@ export default function Hero() {
                       borderColor: ctaBorder,
                       color: ctaText,
                     }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.code === 'Space') {
+                        e.preventDefault()
+                        handleCaseStudiesClick()
+                      }
+                    }}
                   >
                     <span className="canvas-cta-icon">
                       {bookHovered ? <BookOpenIcon color={ctaText} /> : <BookClosedIcon color={ctaText} />}

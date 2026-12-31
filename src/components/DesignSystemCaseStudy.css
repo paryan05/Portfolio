@@ -168,7 +168,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overflow-x: hidden;
+  overflow-x: clip;
   overscroll-behavior: contain;
   scroll-behavior: smooth;
   background: var(--surface-default);
@@ -4487,6 +4487,7 @@
 }
 
 .inf-matrix-panel {
+  min-width: 0;
   padding: 1.25rem;
 }
 

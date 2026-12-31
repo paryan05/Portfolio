@@ -305,6 +305,7 @@
 
 .ed-scroll {
   flex: 1;
+  overflow-x: clip;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-behavior: smooth;
@@ -1280,7 +1281,10 @@
 }
 
 .ed-range-field input[type='range'] {
-  width: 170px;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 170px;
   accent-color: var(--ed-accent);
 }
 
@@ -1464,6 +1468,7 @@
 .ed-reflect-col {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .ed-reflect-heading {

@@ -738,14 +738,17 @@ export default function FooterBikeGame() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.code !== 'Space') return
-      const tag = document.activeElement?.tagName
+      const active = document.activeElement
+      const tag = active?.tagName
       if (
+        active === wrapRef.current ||
+        active?.getAttribute?.('role') === 'button' ||
         tag === 'INPUT' ||
         tag === 'TEXTAREA' ||
         tag === 'SELECT' ||
         tag === 'BUTTON' ||
         tag === 'A' ||
-        document.activeElement?.isContentEditable
+        active?.isContentEditable
       ) {
         return
       }

@@ -892,6 +892,7 @@ export default function TunnelQuizCaseStudy({ onClose }) {
                             type="button"
                             role="tab"
                             aria-selected={isSelected}
+                            tabIndex={isSelected ? 0 : -1}
                             className={`ed-dock-tile ${isSelected ? 'is-active' : ''}`}
                             onClick={() => setToolIdx(i)}
                             onMouseEnter={() => setToolIdx(i)}

@@ -474,6 +474,7 @@ export default function ToolkitDialSection() {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    tabIndex={isSelected ? 0 : -1}
                     className={`tk-dock-tile ${isSelected ? 'is-active' : ''}`}
                     onClick={() => setMobileIndex(i)}
                   >
